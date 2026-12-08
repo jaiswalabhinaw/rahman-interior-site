@@ -1,0 +1,22 @@
+(function(){
+  const burger=document.querySelector('.burger'),menu=document.getElementById('menu');
+  if(burger&&menu){
+    burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o);});
+    menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded','false');}));
+  }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const tt=document.getElementById('totop');
+  if(tt){addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>600),{passive:true});tt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));}
+  const form=document.getElementById('enq');
+  if(form){form.addEventListener('submit',e=>{
+    e.preventDefault();let ok=true;
+    form.querySelectorAll('[required]').forEach(f=>{
+      const err=f.parentElement.querySelector('.err');const v=f.value.trim();let msg='';
+      if(!v)msg='This field is required.';
+      else if(f.type==='tel'&&!/^\+?[0-9 ()-]{7,}$/.test(v))msg='Enter a valid phone number.';
+      if(err)err.textContent=msg;if(msg)ok=false;
+    });
+    if(ok){form.querySelector('.ok').classList.add('show');form.reset();}
+  });}
+})();

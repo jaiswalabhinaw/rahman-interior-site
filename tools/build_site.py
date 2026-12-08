@@ -1,0 +1,642 @@
+#!/usr/bin/env python3
+"""Builds the Rahman Interior static site (English + Hindi, service/area/guide pages).
+Run from the repo root:  python3 tools/build_site.py
+"""
+import html, json, os, re
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+BASE = 'https://jaiswalabhinaw.github.io/rahman-interior-site/'
+TODAY = '2026-12-08'
+PHONE_TEL = '+91 95555 14520'
+WA = 'https://wa.me/919555514520'
+EMAIL = 'rabdul01992@gmail.com'
+ADDRESS = 'Lallan Babu Ki Gali, Ganesh Ganj, Mirzapur, Uttar Pradesh 231001'
+FB = 'https://www.facebook.com/share/1CaGKeeH82/'
+IG = 'https://www.instagram.com/_rahmaninterior'
+YT = 'https://www.youtube.com/@rahmaninterior'
+YT_SHORT = 'https://youtube.com/shorts/Nvqltlf9Um4'
+SAME_AS = [IG, YT, FB]
+DEMO_NOTE = 'Website demo / redesign concept. This is not the official website. Images marked AI-GENERATED are illustrations, not photos of Rahman Interior\'s projects.'
+
+CSS_TEXT = ''
+
+def read_css():
+    with open(os.path.join(ROOT, 'style.css'), encoding='utf-8') as f:
+        full = f.read()
+    return full.split('\n.crumbs{')[0]
+
+EXTRA_CSS = """
+.crumbs{font-size:13px;color:var(--muted);padding:14px var(--pad) 0}
+.crumbs a{color:var(--muted)}
+.page-hero{background:var(--cream);padding:40px var(--pad) 36px}
+.page-hero h1{font-size:40px}
+.lede{color:var(--muted);font-size:18px;line-height:1.65;margin-top:14px;max-width:720px}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn-row .btn{display:inline-block;padding:14px 22px}
+.two{display:grid;gap:30px}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:24px}
+.card h3{font-family:Georgia,serif;font-weight:400;font-size:21px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px;line-height:1.6}
+.ticks{list-style:none;display:grid;gap:12px;margin-top:16px}
+.ticks li{padding-left:28px;position:relative;color:#2c3530;line-height:1.55}
+.ticks li:before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:50%;background:var(--gold2)}
+.faq details{border-top:1px solid var(--line);padding:18px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{font-weight:700;cursor:pointer;font-size:17px}
+.faq details p{color:var(--muted);margin-top:10px;line-height:1.65}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chips a{background:#fff;border:1px solid var(--line);padding:10px 14px;border-radius:20px;text-decoration:none;font-size:14px}
+.article{padding:40px var(--pad) 60px;max-width:820px}
+.article h2{font-family:Georgia,serif;font-size:28px;margin:34px 0 12px;font-weight:400}
+.article p,.article li{color:#2c3530;line-height:1.75;margin-bottom:14px;font-size:17px}
+.article ol,.article ul{padding-left:22px}
+.meta{font-size:13px;color:var(--muted);margin-top:10px}
+.map{width:100%;height:320px;border:0;border-radius:6px;margin-top:20px}
+.lang{font-size:13px;font-weight:700;text-decoration:none;border:1px solid var(--line);padding:9px 12px;border-radius:3px;margin-right:8px}
+.hi{font-family:"Nirmala UI","Noto Sans Devanagari",Arial,sans-serif}
+.foot-links{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px}
+.foot-links a{color:#d9a86a}
+@media (min-width:900px){
+  .page-hero{padding:60px var(--pad) 50px}
+  .page-hero h1{font-size:56px}
+  .two{grid-template-columns:1fr 1fr;align-items:start}
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .cards2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .map{height:380px}
+  .article{margin:0 auto}
+}
+.cards3,.cards2{display:grid;gap:20px}
+"""
+
+def prefix(depth):
+    return '../' * depth
+
+def head(lang, title, desc, path, depth, og_img, jsonld, alt_links=(), keywords=''):
+    canon = BASE + path
+    alts = ''.join(f'<link rel="alternate" hreflang="{h}" href="{u}">' for h, u in alt_links)
+    ld = ''.join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)
+    kw = f'<meta name="keywords" content="{html.escape(keywords)}">' if keywords else ''
+    p = prefix(depth)
+    return f'''<!DOCTYPE html>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+{kw}
+<meta name="author" content="Rahman Interior">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#1b2b25">
+<meta name="geo.region" content="IN-UP"><meta name="geo.placename" content="Mirzapur">
+<link rel="canonical" href="{canon}">
+{alts}
+<meta property="og:type" content="website"><meta property="og:site_name" content="Rahman Interior">
+<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}{og_img}"><meta property="og:locale" content="{'hi_IN' if lang=='hi' else 'en_IN'}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(desc)}"><meta name="twitter:image" content="{BASE}{og_img}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' fill='%231b2b25'/%3E%3C/svg%3E">
+{ld}
+<link rel="stylesheet" href="{prefix(depth)}style.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo">{html.escape(DEMO_NOTE)}</div>
+'''
+
+def header(lang, depth, switch_href, switch_label, nav):
+    p = prefix(depth)
+    links = ''.join(f'<a href="{p}{href}">{label}</a>' for label, href in nav)
+    cta = 'संपर्क करें' if lang == 'hi' else 'Get in touch'
+    return f'''<header>
+  <div class="bar">
+    <a class="logo" href="{p}{'hi/' if lang=='hi' and depth==0 else ''}index.html">RAHMAN <span>INTERIOR</span></a>
+    <div class="right">
+      <a class="lang" href="{p}{switch_href}">{switch_label}</a>
+      <a class="pill" href="{p}index.html#contact">{cta}</a>
+      <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+  <nav class="menu" id="menu">{links}</nav>
+</header>
+<main id="main">
+'''
+
+def footer(lang, depth):
+    p = prefix(depth)
+    if lang == 'hi':
+        return f'''</main>
+<footer class="hi">© रहमान इंटीरियर · मिर्ज़ापुर, उत्तर प्रदेश<br>घर, दफ़्तर और दुकानों के लिए इंटीरियर डिज़ाइन
+<div class="foot-links"><a href="{p}index.html#services">सेवाएँ</a><a href="{p}areas/mirzapur-interior-designer.html">मिर्ज़ापुर</a><a href="{p}guides/pvc-vs-gypsum-ceiling.html">गाइड</a><a href="{p}faq.html">सवाल-जवाब</a><a href="{p}index.html#contact">संपर्क</a></div></footer>
+<a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">व्हाट्सऐप</a>
+<script src="{p}main.js"></script>
+</body></html>
+'''
+    return f'''</main>
+<footer>© Rahman Interior · Mirzapur, Uttar Pradesh<br>Interior design for homes, offices &amp; shops
+<div class="foot-links"><a href="{p}index.html#services">Services</a><a href="{p}areas/mirzapur-interior-designer.html">Mirzapur</a><a href="{p}guides/pvc-vs-gypsum-ceiling.html">Guides</a><a href="{p}faq.html">FAQ</a><a href="{p}index.html#contact">Contact</a></div></footer>
+<a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp us</a>
+<script src="{p}main.js"></script>
+</body></html>
+'''
+
+def crumbs(items, depth):
+    p = prefix(depth)
+    parts = []
+    for i, (label, href) in enumerate(items):
+        if href:
+            parts.append(f'<a href="{p}{href}">{html.escape(label)}</a>')
+        else:
+            parts.append(html.escape(label))
+    trail = ' › '.join(parts)
+    bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": label, "item": BASE + (href or '')}
+        for i, (label, href) in enumerate(items)]}
+    return f'<nav class="crumbs" aria-label="Breadcrumb">{trail}</nav>', bc
+
+def faq_html(items, depth=None):
+    out = ''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in items)
+    schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+    return f'<div class="faq">{out}</div>', schema
+
+def contact_block(lang):
+    if lang == 'hi':
+        return f'''<section id="contact">
+  <div class="eyebrow g">संपर्क करें</div>
+  <h2 class="sec hi">बताइए, आप क्या बनाना चाहते हैं।</h2>
+  <p class="intro hi">घर, दफ़्तर या दुकान के प्रोजेक्ट पर बात करने के लिए फ़ोन या व्हाट्सऐप करें।</p>
+  <a class="wa" href="{WA}" target="_blank" rel="noopener">व्हाट्सऐप पर संदेश भेजें</a>
+  <dl style="margin-top:20px">
+    <div class="row"><dt>फ़ोन</dt><dd><a href="tel:+919555514520">{PHONE_TEL}</a></dd></div>
+    <div class="row"><dt>ईमेल</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
+    <div class="row"><dt>पता</dt><dd>लल्लन बाबू की गली, गणेश गंज, मिर्ज़ापुर, उत्तर प्रदेश 231001</dd></div>
+  </dl>
+  <div class="social"><a href="{IG}" target="_blank" rel="noopener">Instagram</a><a href="{YT}" target="_blank" rel="noopener">YouTube</a><a href="{FB}" target="_blank" rel="noopener">Facebook</a></div>
+</section>'''
+    return f'''<section id="contact">
+  <div class="eyebrow g">Let's talk</div>
+  <h2 class="sec">Tell us what you're planning.</h2>
+  <p class="intro">Call, WhatsApp or email Rahman Interior to discuss a home, office or shop project.</p>
+  <a class="wa" href="{WA}" target="_blank" rel="noopener">Message on WhatsApp</a>
+  <dl style="margin-top:20px">
+    <div class="row"><dt>PHONE</dt><dd><a href="tel:+919555514520">{PHONE_TEL}</a></dd></div>
+    <div class="row"><dt>EMAIL</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
+    <div class="row"><dt>ADDRESS</dt><dd>{ADDRESS}</dd></div>
+    <div class="row"><dt>HOURS</dt><dd>Always open, as listed on Facebook</dd></div>
+  </dl>
+  <a class="maps" href="https://www.google.com/maps/search/?api=1&amp;query=Lallan+Babu+Ki+Gali+Ganesh+Ganj+Mirzapur" target="_blank" rel="noopener">Open location in Google Maps →</a>
+  <div class="social"><a href="{IG}" target="_blank" rel="noopener">Instagram</a><a href="{YT}" target="_blank" rel="noopener">YouTube</a><a href="{FB}" target="_blank" rel="noopener">Facebook</a></div>
+</section>'''
+
+BUSINESS_ID = BASE + '#business'
+BUSINESS = {"@type": "InteriorDesigner", "@id": BUSINESS_ID, "name": "Rahman Interior", "url": BASE,
+    "image": BASE + "hero.jpg", "telephone": PHONE_TEL, "email": EMAIL, "priceRange": "$$",
+    "address": {"@type": "PostalAddress", "streetAddress": "Lallan Babu Ki Gali, Ganesh Ganj", "addressLocality": "Mirzapur",
+                "addressRegion": "Uttar Pradesh", "postalCode": "231001", "addressCountry": "IN"},
+    "areaServed": [{"@type": "City", "name": "Mirzapur"}, {"@type": "AdministrativeArea", "name": "Mirzapur district"}],
+    "sameAs": SAME_AS}
+
+def write(path, text):
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, 'w', encoding='utf-8') as f:
+        f.write(text)
+    return path
+
+def img(src, alt, cls='ph-img', lazy=True):
+    l = ' loading="lazy"' if lazy else ''
+    return f'<img class="{cls}" src="{src}" alt="{html.escape(alt)}"{l}>'
+
+SERVICE_NAV = [("Services", "index.html#services"), ("Selected work", "index.html#work"),
+               ("Areas", "areas/mirzapur-interior-designer.html"), ("Guides", "guides/pvc-vs-gypsum-ceiling.html"),
+               ("FAQ", "faq.html"), ("Contact", "index.html#contact")]
+HI_NAV = [("सेवाएँ", "index.html#services"), ("काम", "index.html#work"), ("मिर्ज़ापुर", "areas/mirzapur-interior-designer.html"),
+          ("गाइड", "guides/pvc-vs-gypsum-ceiling.html"), ("सवाल-जवाब", "faq.html"), ("संपर्क", "index.html#contact")]
+
+# ---------------- Services (English) ----------------
+SERVICES = [
+ dict(slug='home-interiors', name='Home Interior Design', h1='Home interior design in Mirzapur',
+      short='Interior styling and finishing for bedrooms, living areas and other home spaces.',
+      img='img/living.jpg', alt='AI-generated demo living room with warm ceiling lights and a neutral sofa',
+      intro='Rahman Interior helps families in Mirzapur plan and finish their homes, from the look of a single room to the full interior. We discuss layout, finishes and lighting before any work begins, so the result matches how you actually live.',
+      includes=['Bedroom and living room interior styling', 'Ceiling and wall finishes', 'Layout and furniture planning', 'Lighting plan for each room', 'On-site finishing and installation'],
+      faqs=[('Do you design only bedrooms, or whole homes?', 'Both. We work on single rooms such as a bedroom or living room, and on complete homes.'),
+            ('Can I see examples of your home work?', 'Yes. Our Facebook and Instagram pages show project photos and videos. Ask us on WhatsApp for examples close to your style.'),
+            ('Do you handle the lighting too?', 'Yes. Lighting and ceiling details are planned together with the room design.')]),
+ dict(slug='office-shop-interiors', name='Office, Shop & Mall Interiors', h1='Office, shop and mall interior design in Mirzapur',
+      short='Interior design and site execution for shops, offices and commercial spaces.',
+      img='img/contact.jpg', alt='AI-generated demo office reception with a marble front desk and warm lighting',
+      intro='A shop or office has to look good and work well for customers and staff. Rahman Interior designs and builds commercial interiors in and around Mirzapur, from the first layout to the finished space.',
+      includes=['Shop and showroom interior design', 'Office reception and cabin design', 'Mall and retail fit-out', 'Ceiling and wall panel work', 'Site execution and finishing'],
+      faqs=[('Do you design shops that are already open?', 'Yes. We can refresh or re-fit an active shop, usually with a plan for working around business hours.'),
+            ('Do you do the electrical lighting work?', 'We plan the lighting design and coordinate the ceiling and lighting elements. Tell us the scope when you contact us.'),
+            ('Can you work on a small shop?', 'Yes. We take on small shops as well as larger spaces.')]),
+ dict(slug='pvc-ceiling-wall-panels', name='PVC Ceilings & Wall Panels', h1='PVC ceilings and wall panels in Mirzapur',
+      short='PVC ceiling installation and decorative wall-panel work.',
+      img='img/pvc.jpg', alt='AI-generated demo PVC wood-tone ceiling with spotlights',
+      intro='PVC ceilings and wall panels are a practical way to update a room. Rahman Interior installs them for homes and shops, including a shop ceiling and wall-panel transformation completed in three days.',
+      includes=['PVC ceiling installation', 'Decorative wall-panel work', 'Ceiling lights and spotlights fitted into the design', 'Finishing around doors, windows and corners', 'Site cleaning after installation'],
+      faqs=[('How long does a PVC ceiling take?', 'It depends on the size and design. A shop ceiling and wall-panel transformation has been completed in three days, as shown on our Facebook page.'),
+            ('Are PVC ceilings and wall panels suitable for shops?', 'Yes. They are used in many shops and offices because they are easy to clean and fast to install.'),
+            ('Can you match a wall panel to my existing décor?', 'Yes. We discuss colours, grain and finish with you before the work starts.')]),
+ dict(slug='gypsum-stretch-ceilings', name='Gypsum & Stretch Ceilings', h1='Gypsum and stretch ceilings in Mirzapur',
+      short='Ceiling design options including gypsum work and stretch ceilings.',
+      img='img/ceiling.jpg', alt='AI-generated demo stretch ceiling with a recessed light panel',
+      intro='Gypsum and stretch ceilings give a clean, modern finish and make room for cove lighting and feature designs. Rahman Interior plans the ceiling design around your room and the lighting you want.',
+      includes=['Gypsum false ceiling design', 'Stretch ceiling options', 'Cove and recessed lighting layouts', 'Feature ceilings for living rooms and bedrooms', 'Finishing and installation on site'],
+      faqs=[('What is the difference between gypsum and stretch ceilings?', 'Gypsum ceilings are built on site from gypsum boards and give a smooth finish. Stretch ceilings are a stretched membrane fixed to a frame. We explain which suits your room.'),
+            ('Can you add lighting to a gypsum ceiling?', 'Yes. Cove lights and recessed lights are commonly built into gypsum designs.'),
+            ('Which is better for a bedroom?', 'Both work well. We recommend based on your room size, the lighting you want and how you use the space.')]),
+ dict(slug='lighting-ceiling-details', name='Lighting & Ceiling Details', h1='Lighting and ceiling design in Mirzapur',
+      short='Lighting elements and ceiling finishes that complement the overall interior design.',
+      img='img/bedroom.jpg', alt='AI-generated demo bedroom with purple and gold LED ceiling lighting',
+      intro='Good lighting changes how a room feels. Rahman Interior plans the lighting and ceiling details together, so the light supports the design and the way you use each space.',
+      includes=['LED strip and cove lighting', 'Recessed and feature light layouts', 'Ceiling finishes that match the room', 'Colour temperature suggestions', 'Installation with the ceiling work'],
+      faqs=[('Can you add colour-changing LED lights?', 'Yes. We can plan colour LED strips for bedrooms and feature areas. Tell us what mood you want.'),
+            ('Do you only do ceilings?', 'No. Lighting is planned with walls, furniture and the rest of the interior.'),
+            ('Will the lights be warm or cool?', 'We suggest the colour temperature based on the room. Warm light suits bedrooms and living rooms; cooler light often suits offices.')]),
+ dict(slug='on-site-installation', name='On-Site Interior Work', h1='On-site interior work and installation in Mirzapur',
+      short='Interior finishing and installation at the project location.',
+      img='img/project.jpg', alt='AI-generated demo shop interior with a marble reception desk',
+      intro='Design only works when it is built well. Rahman Interior carries out interior finishing and installation at your location, following the plan agreed with you.',
+      includes=['Site survey and measurement', 'Wall panel and ceiling installation', 'Finishing and fit-out', 'Scope, schedule and site location agreed in advance', 'Clean handover of the finished space'],
+      faqs=[('Do you work outside Mirzapur city?', 'We work in Mirzapur and nearby areas. Contact us with your location and we will confirm.'),
+            ('Who decides the schedule?', 'We agree the schedule with you when we confirm the scope, so the work fits your plans.'),
+            ('Do you come to my site before quoting?', 'We discuss the space, work type and site location first. For a site visit, contact us to arrange it.')]),
+]
+
+def service_page(s):
+    path = f"services/{s['slug']}.html"
+    title = f"{s['h1']} | Rahman Interior"
+    desc = f"{s['short']} {s['name']} by Rahman Interior in Mirzapur, Uttar Pradesh. Call {PHONE_TEL}."
+    cr, bc = crumbs([("Home", "index.html"), ("Services", "index.html#services"), (s['name'], None)], 1)
+    fq, fs = faq_html(s['faqs'])
+    svc_schema = {"@context": "https://schema.org", "@type": "Service", "name": s['name'], "serviceType": s['name'],
+                  "description": s['short'], "provider": {"@id": BUSINESS_ID},
+                  "areaServed": {"@type": "City", "name": "Mirzapur"},
+                  "url": BASE + path}
+    related = ''.join(f'<a href="{t["slug"]}.html">{html.escape(t["name"])}</a>' for t in SERVICES if t['slug'] != s['slug'])
+    body = f'''{header('en', 1, 'hi/index.html', 'हिन्दी', SERVICE_NAV)}
+{cr}
+<section class="page-hero">
+  <div class="eyebrow">Rahman Interior · Mirzapur</div>
+  <h1>{html.escape(s['h1'])}</h1>
+  <p class="lede">{html.escape(s['intro'])}</p>
+  <div class="btn-row"><a class="btn" href="../index.html#contact">Discuss your project</a><a class="btn line" href="{WA}" target="_blank" rel="noopener">WhatsApp us</a></div>
+</section>
+<section>
+  <div class="two">
+    <div>{img('../' + s['img'], s['alt'], cls='ph-img', lazy=False).replace('<img ', '<img style="height:360px;border-radius:6px" ')}</div>
+    <div>
+      <h2 class="sec">What's included</h2>
+      <ul class="ticks">{''.join(f'<li>{html.escape(x)}</li>' for x in s['includes'])}</ul>
+    </div>
+  </div>
+</section>
+<section class="work">
+  <div class="eyebrow g">How the work runs</div>
+  <h2 class="sec">Plan. Confirm. Build.</h2>
+  <div class="cards3" style="margin-top:20px">
+    <div class="card"><h3>1 · Plan</h3><p>Tell us about the space, the type of work and the site location.</p></div>
+    <div class="card"><h3>2 · Confirm</h3><p>We review your requirements and confirm scope, materials, timeline and pricing with you.</p></div>
+    <div class="card"><h3>3 · Build</h3><p>We carry out the work on site and hand over the finished space.</p></div>
+  </div>
+</section>
+<section>
+  <div class="eyebrow g">Questions</div>
+  <h2 class="sec">{html.escape(s['name'])}: common questions</h2>
+  {fq}
+</section>
+<section>
+  <h2 class="sec">Other services</h2>
+  <div class="chips">{related}<a href="../faq.html">All questions</a></div>
+</section>
+{contact_block('en')}
+{footer('en', 1)}'''
+    jsonld = [BUSINESS, svc_schema, bc, fs]
+    head_txt = head('en', title, desc, path, 1, 'img/' + s['img'].split('/')[-1] if False else s['img'], jsonld,
+                    alt_links=[('en-IN', BASE + path)], keywords=f"{s['name']} Mirzapur, {s['h1']}, interior designer Mirzapur")
+    return write(path, head_txt + body)
+
+# ---------------- Areas ----------------
+AREAS = [
+ dict(slug='mirzapur-interior-designer', name='Mirzapur', h1='Interior designer in Mirzapur, Uttar Pradesh',
+      desc='Rahman Interior designs and builds homes, offices and shops across Mirzapur city and nearby areas.',
+      intro='Rahman Interior is based in Mirzapur and works on homes, offices and shops across the city and nearby areas. From ceiling and wall finishes to lighting and on-site fit-out, we handle the full interior.',
+      points=['Home and family interiors', 'Office, shop and mall fit-outs', 'PVC ceilings and wall panels', 'Gypsum and stretch ceilings', 'Lighting and ceiling design', 'On-site installation']),
+ dict(slug='ganesh-ganj-interior-designer', name='Ganesh Ganj, Mirzapur', h1='Interior designer in Ganesh Ganj, Mirzapur',
+      desc='Interior design and on-site fit-out in Ganesh Ganj, Mirzapur, from Rahman Interior at Lallan Babu Ki Gali.',
+      intro='Our studio is in Lallan Babu Ki Gali, Ganesh Ganj, Mirzapur. If you are in Ganesh Ganj or nearby, you can visit us, call or send a WhatsApp message to plan your home, office or shop.',
+      points=['Visit us at Lallan Babu Ki Gali', 'Quick WhatsApp replies', 'Home, office and shop interiors', 'PVC and gypsum ceiling work', 'Lighting and wall finishes', 'Site visits arranged on request']),
+]
+
+def area_page(a):
+    path = f"areas/{a['slug']}.html"
+    title = f"{a['h1']} | Rahman Interior"
+    cr, bc = crumbs([("Home", "index.html"), ("Areas", None), (a['name'], None)], 1)
+    fq, fs = faq_html([
+        (f"Do you work in {a['name']}?", f"Yes. Rahman Interior works in {a['name']} and nearby areas. Call {PHONE_TEL} to confirm your location."),
+        ("Do you offer a site visit?", "Yes. Contact us to arrange a site visit before we confirm the scope and pricing."),
+        ("How do I start?", "Call, WhatsApp or email us with your space, the type of work and your location. We will get back to you to plan the next step.")])
+    map_src = 'https://www.google.com/maps?q=Lallan+Babu+Ki+Gali+Ganesh+Ganj+Mirzapur&output=embed'
+    body = f'''{header('en', 1, 'hi/index.html', 'हिन्दी', SERVICE_NAV)}
+{cr}
+<section class="page-hero">
+  <div class="eyebrow">Rahman Interior · Areas we serve</div>
+  <h1>{html.escape(a['h1'])}</h1>
+  <p class="lede">{html.escape(a['intro'])}</p>
+  <div class="btn-row"><a class="btn" href="../index.html#contact">Discuss your project</a><a class="btn line" href="{WA}" target="_blank" rel="noopener">WhatsApp us</a></div>
+</section>
+<section>
+  <h2 class="sec">What we do in {html.escape(a['name'])}</h2>
+  <ul class="ticks">{''.join(f'<li>{html.escape(p)}</li>' for p in a['points'])}</ul>
+  <div class="chips">{''.join(f'<a href="../services/{s["slug"]}.html">{html.escape(s["name"])}</a>' for s in SERVICES)}</div>
+</section>
+<section>
+  <h2 class="sec">Find us</h2>
+  <p class="intro">{html.escape(ADDRESS)}</p>
+  <iframe class="map" title="Map of Rahman Interior, Mirzapur" src="{map_src}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</section>
+<section>
+  <h2 class="sec">Questions</h2>
+  {fq}
+</section>
+{contact_block('en')}
+{footer('en', 1)}'''
+    local = {"@context": "https://schema.org", "@type": "InteriorDesigner", "@id": BASE + path + "#local",
+             "name": f"Rahman Interior - {a['name']}", "url": BASE + path, "telephone": PHONE_TEL,
+             "address": BUSINESS["address"], "parentOrganization": {"@id": BUSINESS_ID},
+             "areaServed": {"@type": "City", "name": "Mirzapur"}}
+    head_txt = head('en', title, a['desc'], path, 1, 'hero.jpg', [BUSINESS, local, bc, fs],
+                    alt_links=[('en-IN', BASE + path)], keywords=f"interior designer {a['name']}, interior design Mirzapur, home interior Mirzapur, office interior Mirzapur, shop interior Mirzapur")
+    return write(path, head_txt + body)
+
+# ---------------- Guides ----------------
+GUIDES = [
+ dict(slug='pvc-vs-gypsum-ceiling', title='PVC ceiling or gypsum ceiling: which is right for your room?',
+      desc='A plain-language guide to choosing between PVC and gypsum ceilings for homes and shops in Mirzapur.',
+      sections=[
+        ('What each ceiling is', ['A PVC ceiling uses panels made from PVC, often in wood-tone or plain finishes. It is light, quick to fit and easy to clean.',
+                                  'A gypsum ceiling is built on site from gypsum boards on a metal frame. It gives a smooth finish and makes room for cove lights and layered designs.']),
+        ('Where PVC works well', ['Shops, offices and rooms where speed and cleaning matter.', 'Spaces with a wood-tone or panel look.', 'Quick updates where the existing ceiling is in good shape.']),
+        ('Where gypsum works well', ['Living rooms and bedrooms with cove lighting or feature ceilings.', 'Designs with curves, layers and recessed lights.', 'Rooms where a smooth, painted finish suits the décor.']),
+        ('How to decide', ['Think about the room: a shop, a bedroom and a kitchen have different needs.', 'Decide how much you want to change the look and the lighting.', 'Ask for a site visit so the choice fits your room and budget.'])]),
+ dict(slug='plan-shop-interior-5-steps', title='How to plan a shop interior in 5 steps',
+      desc='Five practical steps to plan a shop or showroom interior in Mirzapur, from layout to on-site fit-out.',
+      sections=[
+        ('1. Define how customers move', ['Sketch the entrance, the walkway and the billing or reception point.', 'Note where customers stop, look and buy.']),
+        ('2. Plan the lighting and ceiling', ['Choose a ceiling type that suits the shop: PVC for quick, clean updates; gypsum for layered designs.', 'Place lights over displays and the counter.']),
+        ('3. Choose wall finishes', ['Wall panels can make a shop feel fresh and are fast to install.', 'Keep the colour and grain consistent with your brand.']),
+        ('4. Set the schedule', ['Agree the work plan so the shop can stay open where possible.', 'Confirm the scope, materials and timeline before work starts.']),
+        ('5. Finish and check', ['Check lighting, panel joints and the final layout on site.', 'Clean the space and review it with the owner before handover.'])]),
+]
+
+def guide_page(g):
+    path = f"guides/{g['slug']}.html"
+    title = f"{g['title']} | Rahman Interior"
+    cr, bc = crumbs([("Home", "index.html"), ("Guides", None), (g['title'], None)], 1)
+    secs = ''.join(f'<h2>{html.escape(h)}</h2>' + ''.join(f'<p>{html.escape(p)}</p>' for p in ps) for h, ps in g['sections'])
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": g['title'], "description": g['desc'],
+           "author": {"@type": "Organization", "name": "Rahman Interior"}, "publisher": {"@id": BUSINESS_ID},
+           "datePublished": TODAY, "dateModified": TODAY, "mainEntityOfPage": BASE + path,
+           "image": BASE + "hero.jpg"}
+    body = f'''{header('en', 1, 'hi/index.html', 'हिन्दी', SERVICE_NAV)}
+{cr}
+<article class="article">
+  <h1>{html.escape(g['title'])}</h1>
+  <p class="meta">By Rahman Interior · Mirzapur · Updated {TODAY}</p>
+  <p>{html.escape(g['desc'])}</p>
+  {secs}
+  <h2>Ready to plan your space?</h2>
+  <p>Call, WhatsApp or email Rahman Interior and tell us about your room or shop. We will confirm the scope with you first.</p>
+  <div class="btn-row"><a class="btn" href="../index.html#contact">Contact us</a><a class="btn line" href="{WA}" target="_blank" rel="noopener">WhatsApp us</a></div>
+</article>
+{footer('en', 1)}'''
+    head_txt = head('en', title, g['desc'], path, 1, 'hero.jpg', [BUSINESS, art, bc],
+                    alt_links=[('en-IN', BASE + path)], keywords=f"interior design guide Mirzapur, {g['title']}")
+    return write(path, head_txt + body)
+
+# ---------------- FAQ ----------------
+FAQ = [
+ ("Do you work outside Mirzapur?", "We work in Mirzapur and nearby areas. Contact us with your location and we will confirm."),
+ ("How do I start a project?", "Share the space, the type of work and the site location. We review your requirements and confirm the scope, materials, timeline and pricing with you."),
+ ("Do you do PVC ceilings and wall panels?", "Yes. PVC ceiling installation and decorative wall-panel work are part of our services."),
+ ("Do you install stretch and gypsum ceilings?", "Yes. We offer gypsum ceiling design and stretch ceiling options, based on your brief."),
+ ("Do you design shops and offices?", "Yes. We design and build interiors for shops, offices and malls."),
+ ("Do you work on site?", "Yes. We carry out interior finishing and installation at your location, on the agreed schedule."),
+ ("Can you quote a price?", "Pricing depends on the space and the work. We confirm pricing with you after we review your requirements."),
+ ("How can I contact Rahman Interior?", f"Call or WhatsApp {PHONE_TEL}, or email {EMAIL}. The studio is at {ADDRESS}."),
+]
+
+def faq_page():
+    path = 'faq.html'
+    title = 'Interior design FAQ, Mirzapur | Rahman Interior'
+    desc = 'Answers to common questions about interior design, PVC ceilings, wall panels, gypsum ceilings and on-site work from Rahman Interior in Mirzapur.'
+    cr, bc = crumbs([("Home", "index.html"), ("FAQ", None)], 0)
+    fq, fs = faq_html(FAQ)
+    body = f'''{header('en', 0, 'hi/index.html', 'हिन्दी', SERVICE_NAV)}
+{cr}
+<section class="page-hero">
+  <div class="eyebrow">Rahman Interior</div>
+  <h1>Frequently asked questions</h1>
+  <p class="lede">Answers to the questions people ask us most about interior design, ceilings, wall panels and on-site work in Mirzapur.</p>
+</section>
+<section>{fq}</section>
+{contact_block('en')}
+{footer('en', 0)}'''
+    head_txt = head('en', title, desc, path, 0, 'hero.jpg', [BUSINESS, bc, fs],
+                    alt_links=[('en-IN', BASE + path)], keywords='interior design FAQ Mirzapur, PVC ceiling questions, gypsum ceiling questions')
+    return write(path, head_txt + body)
+
+# ---------------- Home (English) ----------------
+TILES = [
+ ('ceiling', 'Stretch ceiling & light', 'Ceiling detail', 'img/ceiling.jpg', 'AI-generated demo stretch ceiling with recessed light', False),
+ ('home', 'Bedroom & lighting', 'Home interior', 'img/bedroom.jpg', 'AI-generated demo bedroom with LED ceiling lighting', False),
+ ('site', 'Interior installation', 'Site work', 'img/installation.jpg', 'AI-generated demo wall panel installation', False),
+ ('site', 'Interior project', 'Site work', 'img/project.jpg', 'AI-generated demo shop interior with marble desk', False),
+ ('ceiling', 'PVC ceiling & lights', 'Ceiling work', 'img/pvc.jpg', 'AI-generated demo PVC ceiling with spotlights', True),
+]
+
+def home_page(lang='en'):
+    hi = lang == 'hi'
+    path = 'hi/index.html' if hi else 'index.html'
+    depth = 1 if hi else 0
+    if hi:
+        title = 'रहमान इंटीरियर | मिर्ज़ापुर में इंटीरियर डिज़ाइन'
+        desc = 'मिर्ज़ापुर, उत्तर प्रदेश में घर, दफ़्तर और दुकान के इंटीरियर डिज़ाइन, PVC सीलिंग, वॉल पैनल, जिप्सम और स्ट्रेच सीलिंग, लाइटिंग और साइट पर फ़िट-आउट।'
+        h1 = 'ऐसी जगह जो आपकी लगे।'
+        lead = 'मिर्ज़ापुर और आसपास के घर, दफ़्तर और दुकानों के लिए इंटीरियर डिज़ाइन और साइट पर फ़िट-आउट — सीलिंग और दीवार की फ़िनिश से लेकर लाइटिंग तक।'
+        eyebrow = 'इंटीरियर डिज़ाइन · मिर्ज़ापुर, उत्तर प्रदेश'
+        cta1, cta2 = 'अपने प्रोजेक्ट पर बात करें', 'काम देखें'
+        svc_title = 'हम क्या करते हैं'
+        svc_names = [('घर का इंटीरियर', 'home-interiors'), ('ऑफ़िस, दुकान और मॉल', 'office-shop-interiors'), ('PVC सीलिंग और वॉल पैनल', 'pvc-ceiling-wall-panels'), ('जिप्सम और स्ट्रेच सीलिंग', 'gypsum-stretch-ceilings'), ('लाइटिंग और सीलिंग डिज़ाइन', 'lighting-ceiling-details'), ('साइट पर इंटीरियर काम', 'on-site-installation')]
+        work_title = 'चुनिंदा काम'
+        steps = [('1 · योजना', 'कमरे या दुकान के बारे में बताएँ।'), ('2 · पुष्टि', 'दायरा, सामान, समय और कीमत आपके साथ तय करें।'), ('3 · निर्माण', 'साइट पर काम करके जगह तैयार करें।')]
+        area_title = 'कहाँ सेवा देते हैं'
+        faq_title = 'अक्सर पूछे जाने वाले सवाल'
+        nav = HI_NAV
+        switch = ('index.html', 'English')
+        sch = dict(BUSINESS)
+        sch['description'] = desc
+        sch['inLanguage'] = 'hi-IN'
+        jsonld = [sch]
+        alts = [('hi-IN', BASE + 'hi/'), ('en-IN', BASE)]
+        kw = 'इंटीरियर डिज़ाइन मिर्ज़ापुर, घर का इंटीरियर, PVC सीलिंग मिर्ज़ापुर, वॉल पैनल मिर्ज़ापुर, interior designer Mirzapur'
+    else:
+        title = 'Rahman Interior | Interior Designer in Mirzapur, Uttar Pradesh'
+        desc = 'Rahman Interior in Mirzapur, Uttar Pradesh: home, office and shop interior design, PVC ceilings and wall panels, gypsum and stretch ceilings, lighting and on-site fit-out. Call +91 95555 14520.'
+        h1 = 'Spaces made to feel like yours.'
+        lead = 'Interior design and on-site fit-out work for homes, offices and shops in Mirzapur and nearby areas — from ceiling and wall finishes to lighting details.'
+        eyebrow = 'Interior design · Mirzapur, Uttar Pradesh'
+        cta1, cta2 = 'Discuss your project', 'Explore the work'
+        svc_title = 'What we do'
+        svc_names = [(s['name'], s['slug']) for s in SERVICES]
+        work_title = 'Selected work'
+        steps = [('1 · Plan', 'Discuss the space, work type and site location directly with Rahman Interior.'), ('2 · Confirm', 'Review requirements and confirm scope, materials, timeline and pricing with you.'), ('3 · Build', 'On-site finishing and installation at your location, on the agreed schedule.')]
+        area_title = 'Where we work'
+        faq_title = 'Common questions'
+        nav = SERVICE_NAV
+        switch = ('hi/index.html', 'हिन्दी')
+        jsonld = [BUSINESS, {"@context": "https://schema.org", "@type": "WebSite", "name": "Rahman Interior", "url": BASE, "inLanguage": "en-IN"}]
+        alts = [('en-IN', BASE), ('hi-IN', BASE + 'hi/')]
+        kw = 'interior designer Mirzapur, interior design Mirzapur, PVC ceiling Mirzapur, wall panels Mirzapur, stretch ceiling Mirzapur, gypsum ceiling Mirzapur, shop interior Mirzapur, office interior Uttar Pradesh, home interior Mirzapur, LED ceiling lights'
+    prefix_ = '../' if depth else ''
+    hdr = header(lang, depth, switch[0] if not depth else '../' + switch[0].replace('hi/', ''), switch[1], nav)
+    # simplify: switch link relative to this page
+    if not hi:
+        hdr = header(lang, 0, 'hi/index.html', 'हिन्दी', nav)
+    else:
+        hdr = header(lang, 1, 'index.html', 'English', nav)
+    svc_cards = ''.join(f'<a class="svc reveal" href="{prefix_}services/{slug}.html" style="display:block;text-decoration:none;color:inherit"><div class="n">0{i+1}</div><h3>{html.escape(n)}</h3><p>{html.escape(next((s["short"] for s in SERVICES if s["slug"]==slug), ""))}</p></a>' for i, (n, slug) in enumerate(svc_names))
+    if hi:
+        svc_cards = ''.join(f'<a class="svc reveal" href="{prefix_}services/{slug}.html" style="display:block;text-decoration:none;color:inherit"><div class="n">0{i+1}</div><h3 class="hi">{html.escape(n)}</h3></a>' for i, (n, slug) in enumerate(svc_names))
+    tiles = ''.join(f'<a class="tile{" wide" if w else ""}" href="{prefix_}services/{ {"ceiling":"gypsum-stretch-ceilings","home":"home-interiors","site":"on-site-installation"}[f] }.html" style="display:block;text-decoration:none"><div class="ph">{img(prefix_ + src, alt)}</div><div class="cap"><span class="tag">{html.escape(tag)}</span><span class="t">{html.escape(t)}</span></div></a>' for f, t, tag, src, alt, w in TILES)
+    area_links = ''.join(f'<a href="{prefix_}areas/{a["slug"]}.html">{html.escape(a["name"])}</a>' for a in AREAS)
+    guide_links = ''.join(f'<a href="{prefix_}guides/{g["slug"]}.html">{html.escape(g["title"])}</a>' for g in GUIDES)
+    step_cards = ''.join(f'<div class="step reveal"><b>{html.escape(a)}</b><span>{html.escape(b)}</span></div>' for a, b in steps)
+    fq, fs = faq_html(FAQ[:4])
+    banner = img(prefix_ + 'img/contact.jpg', 'AI-generated demo office reception with marble desk', cls='ph-img', lazy=True)
+    body = f'''{hdr}
+<div class="hero">
+  <div class="eyebrow">{html.escape(eyebrow)}</div>
+  <h1>{html.escape(h1)}</h1>
+  <p class="lead">{html.escape(lead)}</p>
+  <div class="btns"><a class="btn" href="{prefix_}#contact">{html.escape(cta1)}</a><a class="btn line" href="{prefix_}#work">{html.escape(cta2)}</a><a class="btn gold" href="{YT_SHORT}" target="_blank" rel="noopener">{'यूट्यूब शॉर्ट देखें' if hi else 'Watch our YouTube short'}</a></div>
+  <img class="hero-img" src="{prefix_}hero.jpg" alt="Rahman, owner of Rahman Interior" fetchpriority="high">
+  <div class="stats reveal">
+    <div><b>{'घर' if hi else 'Homes'}</b>{'इंटीरियर और फ़िनिश' if hi else 'interiors and finishing'}</div>
+    <div><b>{'दुकान' if hi else 'Shops'}</b>{'और दफ़्तर का फ़िट-आउट' if hi else 'and offices fit-out'}</div>
+    <div><b>{'साइट पर' if hi else 'On-site'}</b>{'इंस्टॉलेशन काम' if hi else 'installation work'}</div>
+  </div>
+</div>
+
+<div class="feature">
+  <div class="ph">{img(prefix_ + 'img/feature.jpg', 'AI-generated demo feature wall with warm strip lighting')}<span class="tag-demo">AI-GENERATED DEMO</span></div>
+  <div class="eyebrow">{'हाल का प्रोजेक्ट' if hi else 'Recent project'}</div>
+  <h2 class="reveal">{'बेयर छत से 3 दिन में डिज़ाइनर सीलिंग तक।' if hi else 'From bare roof to designer ceiling in 3 days.'}</h2>
+  <p class="reveal">{'PVC सीलिंग और वॉल पैनल वाला दुकान का प्रोजेक्ट। फ़ेसबुक पर पूरा बदलाव देखें।' if hi else 'A shop project featuring PVC ceiling and wall panels. Watch the site transformation on Facebook.'}</p>
+  <a class="btn gold reveal" href="{YT_SHORT}" target="_blank" rel="noopener">{'वीडियो देखें' if hi else 'Watch project reel'}</a>
+  <div style="margin-top:40px" class="eyebrow" id="process">{'काम कैसे शुरू होता है' if hi else 'How the work starts'}</div>
+  <h2>{'योजना। पुष्टि। निर्माण।' if hi else 'Plan. Confirm. Build.'}</h2>
+  <div class="steps">{step_cards}</div>
+  <p style="margin-top:20px"><a class="maps" style="border-color:#d9a86a;color:#f0c58c;margin-top:0;display:inline-block;padding:12px 16px" href="{FB}" target="_blank" rel="noopener">{'फ़ेसबुक पर और काम देखें →' if hi else 'Visit the Facebook page for more work →'}</a></p>
+</div>
+
+<section id="services">
+  <div class="eyebrow g">{'हमारी सेवाएँ' if hi else 'Services'}</div>
+  <h2 class="sec{' hi' if hi else ''}">{'घर, दफ़्तर और दुकान के लिए इंटीरियर।' if hi else 'Interiors for living and working.'}</h2>
+  <p class="intro{' hi' if hi else ''}">{'मिर्ज़ापुर और आसपास के घर, दफ़्तर और दुकानों के लिए योजना से लेकर साइट पर काम तक।' if hi else 'From planning the look of a room to carrying out interior finishing on site, Rahman Interior works on residential and commercial spaces in and around Mirzapur.'}</p>
+  <div class="ph banner">{img(prefix_ + 'img/living.jpg', 'AI-generated demo living room with warm ceiling lights')}<span class="tag-demo">AI-GENERATED DEMO</span></div>
+  {svc_cards}
+</section>
+
+<section class="work" id="work">
+  <div class="eyebrow g">{'चुनिंदा काम' if hi else 'Selected work'}</div>
+  <h2 class="sec{' hi' if hi else ''}">{'विचार, ब्योरे, बदलाव।' if hi else 'Ideas, details, transformation.'}</h2>
+  <p class="intro">{'यहाँ दिखाई गई तस्वीरें AI से बनाए गए उदाहरण हैं।' if hi else 'Images shown here are AI-generated examples. Each one links to the matching service.'}</p>
+  <div class="grid">{tiles}</div>
+  <p class="note">{'AI-GENERATED चिह्नित तस्वीरें केवल उदाहरण हैं।' if hi else 'Images marked AI-GENERATED are illustrations. Replace them with the owner\'s approved project photos before launch.'}</p>
+</section>
+
+<section>
+  <div class="eyebrow g">{html.escape(area_title)}</div>
+  <h2 class="sec{' hi' if hi else ''}">{'मिर्ज़ापुर और आसपास।' if hi else 'Mirzapur and nearby.'}</h2>
+  <div class="chips">{area_links}</div>
+</section>
+
+<section class="work">
+  <div class="eyebrow g">{'गाइड' if hi else 'Guides'}</div>
+  <h2 class="sec{' hi' if hi else ''}">{'फ़ैसला लेने में मदद।' if hi else 'Plan with confidence.'}</h2>
+  <div class="chips">{guide_links}</div>
+</section>
+
+<section>
+  <div class="eyebrow g">{html.escape(faq_title)}</div>
+  <h2 class="sec{' hi' if hi else ''}">{'सवाल-जवाब' if hi else 'Frequently asked questions'}</h2>
+  {fq}
+  <p style="margin-top:18px"><a href="{prefix_}faq.html">{'सभी सवाल देखें →' if hi else 'See all questions →'}</a></p>
+</section>
+
+{contact_block(lang)}
+{footer(lang, depth)}'''
+    head_txt = head(lang if hi else 'en', title, desc, path, depth, 'hero.jpg', jsonld, alt_links=alts, keywords=kw)
+    return write(path, head_txt + body)
+
+# ---------------- Sitemap & robots ----------------
+def sitemap(paths):
+    urls = ''.join(f'  <url><loc>{BASE}{p}</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>{"1.0" if p=="index.html" else "0.8"}</priority></url>\n' for p in paths)
+    txt = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + '</urlset>\n'
+    return write('sitemap.xml', txt.replace('index.html</loc>', '</loc>').replace(BASE+'index.html', BASE))
+
+def main():
+    global CSS_TEXT
+    CSS_TEXT = read_css() + EXTRA_CSS
+    write('style.css', CSS_TEXT)
+    out = []
+    out.append(home_page('en'))
+    out.append(home_page('hi'))
+    for s in SERVICES: out.append(service_page(s))
+    for a in AREAS: out.append(area_page(a))
+    for g in GUIDES: out.append(guide_page(g))
+    out.append(faq_page())
+    paths = ['index.html', 'hi/index.html', 'faq.html'] + [f"services/{s['slug']}.html" for s in SERVICES] + [f"areas/{a['slug']}.html" for a in AREAS] + [f"guides/{g['slug']}.html" for g in GUIDES]
+    urls = []
+    for p in paths:
+        urls.append(p)
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+    for p in paths:
+        loc = BASE + ('' if p == 'index.html' else p)
+        alt = ''
+        if p == 'index.html':
+            alt = f'    <xhtml:link rel="alternate" hreflang="hi-IN" href="{BASE}hi/"/>\n'
+        if p == 'hi/index.html':
+            alt = f'    <xhtml:link rel="alternate" hreflang="en-IN" href="{BASE}"/>\n'
+        sm += f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>{TODAY}</lastmod>\n{alt}  </url>\n'
+    sm += '</urlset>\n'
+    write('sitemap.xml', sm)
+    write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
+    write('main.js', MAIN_JS)
+    print('built', len(paths), 'pages')
+
+MAIN_JS = r"""(function(){
+  const burger=document.querySelector('.burger'),menu=document.getElementById('menu');
+  if(burger&&menu){
+    burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o);});
+    menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded','false');}));
+  }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const tt=document.getElementById('totop');
+  if(tt){addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>600),{passive:true});tt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));}
+  const form=document.getElementById('enq');
+  if(form){form.addEventListener('submit',e=>{
+    e.preventDefault();let ok=true;
+    form.querySelectorAll('[required]').forEach(f=>{
+      const err=f.parentElement.querySelector('.err');const v=f.value.trim();let msg='';
+      if(!v)msg='This field is required.';
+      else if(f.type==='tel'&&!/^\+?[0-9 ()-]{7,}$/.test(v))msg='Enter a valid phone number.';
+      if(err)err.textContent=msg;if(msg)ok=false;
+    });
+    if(ok){form.querySelector('.ok').classList.add('show');form.reset();}
+  });}
+})();
+"""
+
+if __name__ == '__main__':
+    main()

@@ -1,4 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://jaiswalabhinaw.github.io/rahman-interior-site/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://jaiswalabhinaw.github.io/rahman-interior-site/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://jaiswalabhinaw.github.io/rahman-interior-site/hi/"/>
+  </url>
+  <url>
+    <loc>https://jaiswalabhinaw.github.io/rahman-interior-site/hi/index.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://jaiswalabhinaw.github.io/rahman-interior-site/"/>
+  </url>
+  <url>
+    <loc>https://jaiswalabhinaw.github.io/rahman-interior-site/faq.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://jaiswalabhinaw.github.io/rahman-interior-site/services/home-interiors.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://jaiswalabhinaw.github.io/rahman-interior-site/services/office-shop-interiors.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://jaiswalabhinaw.github.io/rahman-interior-site/services/pvc-ceiling-wall-panels.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://jaiswalabhinaw.github.io/rahman-interior-site/services/gypsum-stretch-ceilings.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://jaiswalabhinaw.github.io/rahman-interior-site/services/lighting-ceiling-details.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://jaiswalabhinaw.github.io/rahman-interior-site/services/on-site-installation.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://jaiswalabhinaw.github.io/rahman-interior-site/areas/mirzapur-interior-designer.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://jaiswalabhinaw.github.io/rahman-interior-site/areas/ganesh-ganj-interior-designer.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://jaiswalabhinaw.github.io/rahman-interior-site/guides/pvc-vs-gypsum-ceiling.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://jaiswalabhinaw.github.io/rahman-interior-site/guides/plan-shop-interior-5-steps.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
 </urlset>
