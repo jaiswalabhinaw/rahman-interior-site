@@ -596,9 +596,10 @@ def home_page(lang='en'):
     prefix_ = '../' if depth else ''
     owner_img = f'<img src="{prefix_}hero.jpg" alt="Rahman, owner of Rahman Interior, interior designer in Mirzapur" width="400" height="500" fetchpriority="high">'
     owner_name = 'रहमान' if hi else 'Rahman'
-    hero_slides = ''.join(
-        f'<img src="{prefix_}img/{f}" alt="{html.escape(a)}" width="800" height="1000" style="animation-delay:{i*4}s"{"" if i == 0 else " loading=\"lazy\""}>'
-        for i, (f, a) in enumerate(HERO_SLIDES))
+    strip_items = ''.join(f'<img src="{prefix_}img/{f}" alt="{html.escape(al)}" width="200" height="140" loading="lazy">' for f, al in HERO_SLIDES)
+    strip_dup = ''.join(f'<img src="{prefix_}img/{f}" alt="" width="200" height="140" loading="lazy" aria-hidden="true">' for f, al in HERO_SLIDES)
+    strip = (f'<div class="strip" aria-label="{"हाल के प्रोजेक्ट" if hi else "Recent projects"}"><div class="strip-track">'
+             f'<div class="strip-set">{strip_items}</div><div class="strip-set" aria-hidden="true">{strip_dup}</div></div></div>')
     owner_role = 'मालिक, रहमान इंटीरियर' if hi else 'Owner, Rahman Interior'
     if hi:
         about = f'''<section id="about" class="about-wrap">
@@ -668,9 +669,10 @@ def home_page(lang='en'):
     <div><b>{'साइट पर' if hi else 'On-site'}</b>{'इंस्टॉलेशन काम' if hi else 'installation work'}</div>
   </div>
 </div>
-<div class="hero-slides" role="region" aria-label="{'हाल के प्रोजेक्ट' if hi else 'Recent projects'}">{hero_slides}<span class="slide-cap">{'हाल के प्रोजेक्ट · AI से बने डेमो चित्र' if hi else 'Recent projects · AI-generated demo images'}</span></div>
+
 </div>
 </div>
+{strip}
 
 <div class="feature">
   <div class="ph">{img(prefix_ + 'img/wood-slat-feature-wall-mirzapur.jpg', 'AI-generated demo feature wall with warm strip lighting')}<span class="tag-demo">AI-GENERATED DEMO</span></div>
@@ -732,13 +734,14 @@ def sitemap(paths):
     return write('sitemap.xml', txt.replace('index.html</loc>', '</loc>').replace(BASE+'index.html', BASE))
 
 HERO_CSS = """
-.hero-slides{position:relative;width:260px;max-width:100%;margin:0 auto;aspect-ratio:4/5;border-radius:14px;overflow:hidden;border:4px solid #fff;box-shadow:var(--shadow-2);transform:perspective(1200px) rotateY(-6deg);transition:transform .9s}
-.hero-slides:hover{transform:perspective(1200px) rotateY(0)}
-.hero-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:heroFade 32s infinite}
-@keyframes heroFade{0%{opacity:0}4%{opacity:1}12.5%{opacity:1}16.5%{opacity:0}100%{opacity:0}}
-.slide-cap{position:absolute;left:10px;right:10px;bottom:10px;padding:6px 10px;border-radius:8px;background:rgba(255,253,249,.92);font-size:12px;color:var(--green);text-align:center;z-index:2}
-@media (min-width:900px){.hero-slides{width:300px}}
-@media (prefers-reduced-motion:reduce){.hero-slides img{animation:none}.hero-slides img:first-child{opacity:1}}
+.strip{overflow:hidden;background:var(--green);padding:16px 0;position:relative}
+.strip-track{display:flex;width:max-content;animation:stripMove 80s linear infinite}
+.strip:hover .strip-track{animation-play-state:paused}
+.strip-set{display:flex;gap:14px;padding-right:14px;flex:none}
+.strip img{width:200px;height:140px;object-fit:cover;border-radius:10px;border:2px solid rgba(255,255,255,.18);flex:none;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+@keyframes stripMove{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (max-width:600px){.strip img{width:150px;height:110px}}
+@media (prefers-reduced-motion:reduce){.strip{overflow-x:auto}.strip-track{animation:none}.strip-set[aria-hidden="true"]{display:none}}
 """
 
 
