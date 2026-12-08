@@ -113,6 +113,32 @@ footer{background:linear-gradient(180deg,#1b2b25,#101b17);box-shadow:inset 0 1px
 @media (prefers-reduced-motion:reduce){.hero::before,.hero::after,.page-hero::before{animation:none}.hero-img,.svc,.tile,.stats div,.banner,.feature .ph{transform:none!important;transition:none}}
 """
 
+EXTRA_CSS += """
+.hero-grid{display:grid;gap:34px;align-items:center}
+.owner-card{margin:0 auto;width:190px;text-align:center}
+.owner-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:12px;border:4px solid #fff;box-shadow:var(--shadow-2);transform:perspective(900px) rotateY(-5deg);transition:transform .7s}
+.owner-card:hover img{transform:perspective(900px) rotateY(0)}
+.owner-card figcaption{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.4}
+.owner-card figcaption b{display:block;color:var(--green);font-family:Georgia,serif;font-size:17px;font-weight:400}
+.about-wrap{background:linear-gradient(180deg,#fffdf9,#f7f2e9)}
+.about{display:grid;gap:30px;align-items:start}
+.about-photo{margin:0 auto}
+.exp{background:var(--cream);border-left:3px solid var(--gold);padding:14px 16px;border-radius:6px;margin:20px 0;font-size:15px;color:#2c3530}
+.exp em{color:#8a5a22}
+.social-cards{display:grid;gap:10px;margin-top:22px}
+.social-cards a{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);padding:14px 16px;border-radius:8px;text-decoration:none;box-shadow:var(--shadow-1);font-size:15px;transition:transform .3s,box-shadow .3s}
+.social-cards a:hover{transform:translateY(-2px);box-shadow:var(--shadow-2)}
+.social-cards a span:first-child{font-weight:700;color:var(--green)}
+.social-cards a span:last-child{color:var(--muted);font-size:14px;overflow-wrap:anywhere;text-align:right}
+@media (min-width:900px){
+  .hero-grid{grid-template-columns:1fr 300px;gap:60px}
+  .owner-card{width:300px;margin:0}
+  .about{grid-template-columns:320px 1fr;gap:70px}
+  .about-photo{width:320px;margin:0}
+  .about-photo img{height:400px;aspect-ratio:auto}
+}
+"""
+
 def prefix(depth):
     return '../' * depth
 
@@ -553,10 +579,53 @@ def home_page(lang='en'):
         faq_title = 'Common questions'
         nav = SERVICE_NAV
         switch = ('hi/index.html', 'हिन्दी')
-        jsonld = [BUSINESS, {"@context": "https://schema.org", "@type": "WebSite", "name": "Rahman Interior", "url": BASE, "inLanguage": "en-IN"}]
+        jsonld = [BUSINESS, {"@context": "https://schema.org", "@type": "Person", "name": "Rahman", "jobTitle": "Interior Designer", "worksFor": {"@id": BUSINESS_ID}, "image": BASE + "hero.jpg", "sameAs": SAME_AS, "knowsAbout": ["Interior design", "PVC ceilings", "Gypsum and stretch ceilings", "Lighting design", "Shop and office interiors"]}, {"@context": "https://schema.org", "@type": "WebSite", "name": "Rahman Interior", "url": BASE, "inLanguage": "en-IN"}]
         alts = [('en-IN', BASE), ('hi-IN', BASE + 'hi/')]
         kw = 'interior designer Mirzapur, interior design Mirzapur, PVC ceiling Mirzapur, wall panels Mirzapur, stretch ceiling Mirzapur, gypsum ceiling Mirzapur, shop interior Mirzapur, office interior Uttar Pradesh, home interior Mirzapur, LED ceiling lights'
     prefix_ = '../' if depth else ''
+    owner_img = f'<img src="{prefix_}hero.jpg" alt="Rahman, owner of Rahman Interior, interior designer in Mirzapur" width="400" height="500" fetchpriority="high">'
+    owner_name = 'रहमान' if hi else 'Rahman'
+    owner_role = 'मालिक, रहमान इंटीरियर' if hi else 'Owner, Rahman Interior'
+    if hi:
+        about = f'''<section id="about" class="about-wrap">
+  <div class="about">
+    <figure class="owner-card about-photo">{owner_img}<figcaption><b>रहमान</b>मालिक, रहमान इंटीरियर</figcaption></figure>
+    <div>
+      <div class="eyebrow g">मालिक से मिलें</div>
+      <h2 class="sec hi">रहमान, मिर्ज़ापुर में इंटीरियर डिज़ाइनर</h2>
+      <p class="intro hi">रहमान घर, दफ़्तर, मॉल और दुकानों के इंटीरियर डिज़ाइन और निर्माण का काम करते हैं। साइट पर खुद काम करते हैं — सीलिंग और दीवार की फ़िनिश से लेकर लाइटिंग तक। हर जगह की योजना काम शुरू करने से पहले आपके साथ तय की जाती है।</p>
+      <div class="exp hi">अनुभव: <em>[मालिक द्वारा वर्ष और पूरे हुए प्रोजेक्ट की संख्या जोड़ें]</em></div>
+      <div class="chips"><a href="{prefix_}services/home-interiors.html">घर का इंटीरियर</a><a href="{prefix_}services/office-shop-interiors.html">ऑफ़िस और दुकान</a><a href="{prefix_}services/pvc-ceiling-wall-panels.html">PVC सीलिंग</a><a href="{prefix_}services/gypsum-stretch-ceilings.html">जिप्सम और स्ट्रेच सीलिंग</a><a href="{prefix_}services/lighting-ceiling-details.html">लाइटिंग</a><a href="{prefix_}services/on-site-installation.html">साइट पर काम</a></div>
+      <div class="social-cards">
+        <a href="{WA}" target="_blank" rel="noopener"><span>व्हाट्सऐप</span><span>{PHONE_TEL}</span></a>
+        <a href="{IG}" target="_blank" rel="noopener"><span>Instagram</span><span>@_rahmaninterior</span></a>
+        <a href="{YT}" target="_blank" rel="noopener"><span>YouTube</span><span>@rahmaninterior</span></a>
+        <a href="{FB}" target="_blank" rel="noopener"><span>Facebook</span><span>पेज देखें</span></a>
+        <a href="mailto:{EMAIL}"><span>ईमेल</span><span>{EMAIL}</span></a>
+      </div>
+    </div>
+  </div>
+</section>'''
+    else:
+        about = f'''<section id="about" class="about-wrap">
+  <div class="about">
+    <figure class="owner-card about-photo">{owner_img}<figcaption><b>Rahman</b>Owner, Rahman Interior</figcaption></figure>
+    <div>
+      <div class="eyebrow g">Meet the owner</div>
+      <h2 class="sec">Rahman, interior designer in Mirzapur</h2>
+      <p class="intro">Rahman designs and builds interiors for homes, offices, malls and shops. He works hands-on on site, from ceiling and wall finishes to lighting, and plans each space with the client before work starts.</p>
+      <div class="exp">Experience: <em>[owner to add years in practice and number of completed projects]</em></div>
+      <div class="chips"><a href="{prefix_}services/home-interiors.html">Home interiors</a><a href="{prefix_}services/office-shop-interiors.html">Office &amp; shop</a><a href="{prefix_}services/pvc-ceiling-wall-panels.html">PVC ceilings &amp; panels</a><a href="{prefix_}services/gypsum-stretch-ceilings.html">Gypsum &amp; stretch ceilings</a><a href="{prefix_}services/lighting-ceiling-details.html">Lighting design</a><a href="{prefix_}services/on-site-installation.html">On-site work</a></div>
+      <div class="social-cards">
+        <a href="{WA}" target="_blank" rel="noopener"><span>WhatsApp</span><span>{PHONE_TEL}</span></a>
+        <a href="{IG}" target="_blank" rel="noopener"><span>Instagram</span><span>@_rahmaninterior</span></a>
+        <a href="{YT}" target="_blank" rel="noopener"><span>YouTube</span><span>@rahmaninterior</span></a>
+        <a href="{FB}" target="_blank" rel="noopener"><span>Facebook</span><span>Business page</span></a>
+        <a href="mailto:{EMAIL}"><span>Email</span><span>{EMAIL}</span></a>
+      </div>
+    </div>
+  </div>
+</section>'''
     hdr = header(lang, depth, switch[0] if not depth else '../' + switch[0].replace('hi/', ''), switch[1], nav)
     # simplify: switch link relative to this page
     if not hi:
@@ -574,16 +643,19 @@ def home_page(lang='en'):
     banner = img(prefix_ + 'img/office-reception-interior-mirzapur.jpg', 'AI-generated demo office reception with marble desk', cls='ph-img', lazy=True)
     body = f'''{hdr}
 <div class="hero">
+<div class="hero-grid"><div>
   <div class="eyebrow">{html.escape(eyebrow)}</div>
   <h1>{html.escape(h1)}</h1>
   <p class="lead">{html.escape(lead)}</p>
   <div class="btns"><a class="btn" href="{prefix_}#contact">{html.escape(cta1)}</a><a class="btn line" href="{prefix_}#work">{html.escape(cta2)}</a><a class="btn gold" href="{YT_SHORT}" target="_blank" rel="noopener">{'यूट्यूब शॉर्ट देखें' if hi else 'Watch our YouTube short'}</a></div>
-  <img class="hero-img" src="{prefix_}hero.jpg" alt="Rahman, owner of Rahman Interior" fetchpriority="high">
   <div class="stats reveal">
     <div><b>{'घर' if hi else 'Homes'}</b>{'इंटीरियर और फ़िनिश' if hi else 'interiors and finishing'}</div>
     <div><b>{'दुकान' if hi else 'Shops'}</b>{'और दफ़्तर का फ़िट-आउट' if hi else 'and offices fit-out'}</div>
     <div><b>{'साइट पर' if hi else 'On-site'}</b>{'इंस्टॉलेशन काम' if hi else 'installation work'}</div>
   </div>
+</div>
+<figure class="owner-card">{owner_img}<figcaption><b>{owner_name}</b>{owner_role}</figcaption></figure>
+</div>
 </div>
 
 <div class="feature">
@@ -598,6 +670,7 @@ def home_page(lang='en'):
   <p style="margin-top:20px"><a class="maps" style="border-color:#d9a86a;color:#f0c58c;margin-top:0;display:inline-block;padding:12px 16px" href="{FB}" target="_blank" rel="noopener">{'फ़ेसबुक पर और काम देखें →' if hi else 'Visit the Facebook page for more work →'}</a></p>
 </div>
 
+{about}
 <section id="services">
   <div class="eyebrow g">{'हमारी सेवाएँ' if hi else 'Services'}</div>
   <h2 class="sec{' hi' if hi else ''}">{'घर, दफ़्तर और दुकान के लिए इंटीरियर।' if hi else 'Interiors for living and working.'}</h2>
