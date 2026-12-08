@@ -665,7 +665,7 @@ def home_page(lang='en'):
   </div>
 </div>
 
-<div class="hero-slides" role="region" aria-label="{'हाल के प्रोजेक्ट' if hi else 'Recent projects'}">{hero_slides}<span class="slide-cap">{'हाल के प्रोजेक्ट · AI से बने डेमो चित्र' if hi else 'Recent projects · AI-generated demo images'}</span></div>
+<div class="hero-slides" role="region" aria-label="{'हाल के प्रोजेक्ट' if hi else 'Recent projects'}">{hero_slides}</div>
 </div>
 </div>
 
