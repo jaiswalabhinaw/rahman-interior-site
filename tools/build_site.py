@@ -362,6 +362,7 @@ def service_page(s):
 </section>
 <section>
   <div class="two">
+    <div>{img('../' + s['img'], s['alt'], cls='ph-img', lazy=False).replace('<img ', '<img style="height:360px;border-radius:6px" ')}</div>
     <div>
       <h2 class="sec">What's included</h2>
       <ul class="ticks">{''.join(f'<li>{html.escape(x)}</li>' for x in s['includes'])}</ul>
@@ -644,7 +645,7 @@ def home_page(lang='en'):
     svc_cards = ''.join(f'<a class="svc reveal" href="{prefix_}services/{slug}.html" style="display:block;text-decoration:none;color:inherit"><div class="n">0{i+1}</div><h3>{html.escape(n)}</h3><p>{html.escape(next((s["short"] for s in SERVICES if s["slug"]==slug), ""))}</p></a>' for i, (n, slug) in enumerate(svc_names))
     if hi:
         svc_cards = ''.join(f'<a class="svc reveal" href="{prefix_}services/{slug}.html" style="display:block;text-decoration:none;color:inherit"><div class="n">0{i+1}</div><h3 class="hi">{html.escape(n)}</h3></a>' for i, (n, slug) in enumerate(svc_names))
-    tiles = ''.join(f'<a class="tile{" wide" if w else ""}" href="{prefix_}services/{ {"ceiling":"gypsum-stretch-ceilings","home":"home-interiors","site":"on-site-installation"}[f] }.html" style="display:block;text-decoration:none"><div class="cap"><span class="tag">{html.escape(tag)}</span><span class="t">{html.escape(t)}</span></div></a>' for f, t, tag, src, alt, w in TILES)
+    tiles = ''.join(f'<a class="tile{" wide" if w else ""}" href="{prefix_}services/{ {"ceiling":"gypsum-stretch-ceilings","home":"home-interiors","site":"on-site-installation"}[f] }.html" style="display:block;text-decoration:none"><div class="ph">{img(prefix_ + src, alt)}</div><div class="cap"><span class="tag">{html.escape(tag)}</span><span class="t">{html.escape(t)}</span></div></a>' for f, t, tag, src, alt, w in TILES)
     area_links = ''.join(f'<a href="{prefix_}areas/{a["slug"]}.html">{html.escape(a["name"])}</a>' for a in AREAS)
     guide_links = ''.join(f'<a href="{prefix_}guides/{g["slug"]}.html">{html.escape(g["title"])}</a>' for g in GUIDES)
     step_cards = ''.join(f'<div class="step reveal"><b>{html.escape(a)}</b><span>{html.escape(b)}</span></div>' for a, b in steps)
@@ -668,6 +669,7 @@ def home_page(lang='en'):
 </div>
 
 <div class="feature">
+  <div class="ph">{img(prefix_ + 'img/wood-slat-feature-wall-mirzapur.jpg', 'AI-generated demo feature wall with warm strip lighting')}<span class="tag-demo">AI-GENERATED DEMO</span></div>
   <div class="eyebrow">{'हाल का प्रोजेक्ट' if hi else 'Recent project'}</div>
   <h2 class="reveal">{'बेयर छत से 3 दिन में डिज़ाइनर सीलिंग तक।' if hi else 'From bare roof to designer ceiling in 3 days.'}</h2>
   <p class="reveal">{'PVC सीलिंग और वॉल पैनल वाला दुकान का प्रोजेक्ट। फ़ेसबुक पर पूरा बदलाव देखें।' if hi else 'A shop project featuring PVC ceiling and wall panels. Watch the site transformation on Facebook.'}</p>
@@ -683,6 +685,7 @@ def home_page(lang='en'):
   <div class="eyebrow g">{'हमारी सेवाएँ' if hi else 'Services'}</div>
   <h2 class="sec{' hi' if hi else ''}">{'घर, दफ़्तर और दुकान के लिए इंटीरियर।' if hi else 'Interiors for living and working.'}</h2>
   <p class="intro{' hi' if hi else ''}">{'मिर्ज़ापुर और आसपास के घर, दफ़्तर और दुकानों के लिए योजना से लेकर साइट पर काम तक।' if hi else 'From planning the look of a room to carrying out interior finishing on site, Rahman Interior works on residential and commercial spaces in and around Mirzapur.'}</p>
+  <div class="ph banner">{img(prefix_ + 'img/home-interior-living-room-mirzapur.jpg', 'AI-generated demo living room with warm ceiling lights')}<span class="tag-demo">AI-GENERATED DEMO</span></div>
   {svc_cards}
 </section>
 
