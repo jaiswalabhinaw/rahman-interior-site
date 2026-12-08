@@ -233,6 +233,8 @@ footer{background:linear-gradient(180deg,#1b2b25,#101b17);box-shadow:inset 0 1px
   .about-photo img{height:400px;aspect-ratio:auto}
 }
 
+.web-line{text-align:center;font-size:14px;color:var(--muted);margin:0 0 14px}
+.web-line a{color:var(--green);font-weight:700}
 .contact-grid{display:grid;gap:44px;align-items:stretch}
 .contact-grid>div:first-child{display:flex;flex-direction:column}
 .contact-grid .maps{display:flex;align-items:center;justify-content:center;height:52px;margin:auto 0 22px;box-sizing:border-box}

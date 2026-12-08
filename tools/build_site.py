@@ -190,6 +190,7 @@ def footer(lang, depth):
     if lang == 'hi':
         return f'''</main>
 <footer class="hi">© रहमान इंटीरियर · मिर्ज़ापुर, उत्तर प्रदेश<br>घर, दफ़्तर और दुकानों के लिए इंटीरियर डिज़ाइन
+<p class="web-line">वेबसाइट बनवाने के लिए कॉल या व्हाट्सऐप करें: <a href="tel:+918756689477">+91 87566 89477</a></p>
 <div class="foot-links"><a href="{p}index.html#services">सेवाएँ</a><a href="{p}areas/mirzapur-interior-designer.html">मिर्ज़ापुर</a><a href="{p}guides/pvc-vs-gypsum-ceiling.html">गाइड</a><a href="{p}faq.html">सवाल-जवाब</a><a href="{p}index.html#contact">संपर्क</a></div></footer>
 <a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">व्हाट्सऐप</a>
 <script src="{p}main.js"></script>
@@ -197,6 +198,7 @@ def footer(lang, depth):
 '''
     return f'''</main>
 <footer>© Rahman Interior · Mirzapur, Uttar Pradesh<br>Interior design for homes, offices &amp; shops
+<p class="web-line">Need a website for your business? Call or WhatsApp: <a href="tel:+918756689477">+91 87566 89477</a></p>
 <div class="foot-links"><a href="{p}index.html#services">Services</a><a href="{p}areas/mirzapur-interior-designer.html">Mirzapur</a><a href="{p}guides/pvc-vs-gypsum-ceiling.html">Guides</a><a href="{p}faq.html">FAQ</a><a href="{p}index.html#contact">Contact</a></div></footer>
 <a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp us</a>
 <script src="{p}main.js"></script>
@@ -760,6 +762,8 @@ def sitemap(paths):
     return write('sitemap.xml', txt.replace('index.html</loc>', '</loc>').replace(BASE+'index.html', BASE))
 
 HERO_CSS = """
+.web-line{text-align:center;font-size:14px;color:var(--muted);margin:0 0 14px}
+.web-line a{color:var(--green);font-weight:700}
 .contact-grid{display:grid;gap:44px;align-items:stretch}
 .contact-grid>div:first-child{display:flex;flex-direction:column}
 .contact-grid .maps{display:flex;align-items:center;justify-content:center;height:52px;margin:auto 0 22px;box-sizing:border-box}
