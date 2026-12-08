@@ -279,6 +279,17 @@ HI_NAV = [("सेवाएँ", "index.html#services"), ("काम", "index.ht
 
 # ---------------- Services (English) ----------------
 
+HERO_SLIDES = [
+    ('home-interior-living-room-mirzapur.jpg', 'AI-generated demo living room with warm ceiling lights and a neutral sofa'),
+    ('office-reception-interior-mirzapur.jpg', 'AI-generated demo office reception with a marble front desk and warm lighting'),
+    ('pvc-ceiling-wood-tone-mirzapur.jpg', 'AI-generated demo PVC wood-tone ceiling with spotlights'),
+    ('stretch-ceiling-light-mirzapur.jpg', 'AI-generated demo stretch ceiling with a recessed light panel'),
+    ('bedroom-led-lighting-mirzapur.jpg', 'AI-generated demo bedroom with purple and gold LED ceiling lighting'),
+    ('shop-interior-marble-mirzapur.jpg', 'AI-generated demo shop interior with a marble reception desk'),
+    ('wall-panel-installation-mirzapur.jpg', 'AI-generated demo wall panel installation'),
+    ('wood-slat-feature-wall-mirzapur.jpg', 'AI-generated demo feature wall with warm strip lighting'),
+]
+
 SERVICES = [
  dict(slug='home-interiors', name='Home Interior Design', h1='Home interior design in Mirzapur',
       short='Interior styling and finishing for bedrooms, living areas and other home spaces.',
@@ -582,6 +593,10 @@ def home_page(lang='en'):
     prefix_ = '../' if depth else ''
     owner_img = f'<img src="{prefix_}hero.jpg" alt="Rahman, owner of Rahman Interior, interior designer in Mirzapur" width="400" height="500" fetchpriority="high">'
     owner_name = 'रहमान' if hi else 'Rahman'
+    strip_items = ''.join(f'<img src="{prefix_}img/{f}" alt="{html.escape(al)}" width="200" height="140" loading="lazy">' for f, al in HERO_SLIDES)
+    strip_dup = ''.join(f'<img src="{prefix_}img/{f}" alt="" width="200" height="140" loading="lazy" aria-hidden="true">' for f, al in HERO_SLIDES)
+    strip = (f'<div class="strip" aria-label="{"हाल के प्रोजेक्ट" if hi else "Recent projects"}"><div class="strip-track">'
+             f'<div class="strip-set">{strip_items}</div><div class="strip-set" aria-hidden="true">{strip_dup}</div></div></div>')
     owner_role = 'मालिक, रहमान इंटीरियर' if hi else 'Owner, Rahman Interior'
     if hi:
         about = f'''<section id="about" class="about-wrap">
@@ -651,9 +666,9 @@ def home_page(lang='en'):
   </div>
 </div>
 
-<figure class="owner-card">{owner_img}<figcaption><b>{owner_name}</b>{owner_role}</figcaption></figure>
 </div>
 </div>
+{strip}
 
 <div class="feature">
   <div class="eyebrow">{'हाल का प्रोजेक्ट' if hi else 'Recent project'}</div>
@@ -711,7 +726,16 @@ def sitemap(paths):
     txt = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + '</urlset>\n'
     return write('sitemap.xml', txt.replace('index.html</loc>', '</loc>').replace(BASE+'index.html', BASE))
 
-HERO_CSS = ""
+HERO_CSS = """
+.strip{overflow:hidden;background:var(--green);padding:16px 0;position:relative}
+.strip-track{display:flex;width:max-content;animation:stripMove 80s linear infinite}
+.strip:hover .strip-track{animation-play-state:paused}
+.strip-set{display:flex;gap:14px;padding-right:14px;flex:none}
+.strip img{width:200px;height:140px;object-fit:cover;border-radius:10px;border:2px solid rgba(255,255,255,.18);flex:none;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+@keyframes stripMove{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (max-width:600px){.strip img{width:150px;height:110px}}
+@media (prefers-reduced-motion:reduce){.strip{overflow-x:auto}.strip-track{animation:none}.strip-set[aria-hidden="true"]{display:none}}
+"""
 
 
 def main():

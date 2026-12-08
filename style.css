@@ -232,3 +232,12 @@ footer{background:linear-gradient(180deg,#1b2b25,#101b17);box-shadow:inset 0 1px
   .about-photo{width:320px;margin:0}
   .about-photo img{height:400px;aspect-ratio:auto}
 }
+
+.strip{overflow:hidden;background:var(--green);padding:16px 0;position:relative}
+.strip-track{display:flex;width:max-content;animation:stripMove 80s linear infinite}
+.strip:hover .strip-track{animation-play-state:paused}
+.strip-set{display:flex;gap:14px;padding-right:14px;flex:none}
+.strip img{width:200px;height:140px;object-fit:cover;border-radius:10px;border:2px solid rgba(255,255,255,.18);flex:none;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+@keyframes stripMove{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (max-width:600px){.strip img{width:150px;height:110px}}
+@media (prefers-reduced-motion:reduce){.strip{overflow-x:auto}.strip-track{animation:none}.strip-set[aria-hidden="true"]{display:none}}
