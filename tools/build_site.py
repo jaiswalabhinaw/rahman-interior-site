@@ -695,6 +695,7 @@ def home_page(lang='en'):
   <h2 class="sec{' hi' if hi else ''}">{'विचार, ब्योरे, बदलाव।' if hi else 'Ideas, details, transformation.'}</h2>
   <p class="intro">{'नीचे दिए गए काम पर क्लिक करके संबंधित सेवा देखें।' if hi else 'Tap any work below to see the matching service.'}</p>
   <div class="grid">{tiles}</div>
+  <p style="margin-top:28px"><a class="btn gold" style="display:inline-block;width:auto" href="{IG}" target="_blank" rel="noopener">{'इंस्टाग्राम पर और काम देखें' if hi else 'See more work on Instagram'}</a></p>
 </section>
 
 <section>
