@@ -281,6 +281,17 @@ HI_NAV = [("सेवाएँ", "index.html#services"), ("काम", "index.ht
           ("गाइड", "guides/pvc-vs-gypsum-ceiling.html"), ("सवाल-जवाब", "faq.html"), ("संपर्क", "index.html#contact")]
 
 # ---------------- Services (English) ----------------
+HERO_SLIDES = [
+    ('home-interior-living-room-mirzapur.jpg', 'AI-generated demo living room with warm ceiling lights and a neutral sofa'),
+    ('office-reception-interior-mirzapur.jpg', 'AI-generated demo office reception with a marble front desk and warm lighting'),
+    ('pvc-ceiling-wood-tone-mirzapur.jpg', 'AI-generated demo PVC wood-tone ceiling with spotlights'),
+    ('stretch-ceiling-light-mirzapur.jpg', 'AI-generated demo stretch ceiling with a recessed light panel'),
+    ('bedroom-led-lighting-mirzapur.jpg', 'AI-generated demo bedroom with purple and gold LED ceiling lighting'),
+    ('shop-interior-marble-mirzapur.jpg', 'AI-generated demo shop interior with a marble reception desk'),
+    ('wall-panel-installation-mirzapur.jpg', 'AI-generated demo wall panel installation'),
+    ('wood-slat-feature-wall-mirzapur.jpg', 'AI-generated demo feature wall with warm strip lighting'),
+]
+
 SERVICES = [
  dict(slug='home-interiors', name='Home Interior Design', h1='Home interior design in Mirzapur',
       short='Interior styling and finishing for bedrooms, living areas and other home spaces.',
@@ -585,6 +596,9 @@ def home_page(lang='en'):
     prefix_ = '../' if depth else ''
     owner_img = f'<img src="{prefix_}hero.jpg" alt="Rahman, owner of Rahman Interior, interior designer in Mirzapur" width="400" height="500" fetchpriority="high">'
     owner_name = 'रहमान' if hi else 'Rahman'
+    hero_slides = ''.join(
+        f'<img src="{prefix_}img/{f}" alt="{html.escape(a)}" width="800" height="1000" style="animation-delay:{i*4}s"{"" if i == 0 else " loading=\"lazy\""}>'
+        for i, (f, a) in enumerate(HERO_SLIDES))
     owner_role = 'मालिक, रहमान इंटीरियर' if hi else 'Owner, Rahman Interior'
     if hi:
         about = f'''<section id="about" class="about-wrap">
@@ -594,7 +608,7 @@ def home_page(lang='en'):
       <div class="eyebrow g">मालिक से मिलें</div>
       <h2 class="sec hi">रहमान, मिर्ज़ापुर में इंटीरियर डिज़ाइनर</h2>
       <p class="intro hi">रहमान घर, दफ़्तर, मॉल और दुकानों के इंटीरियर डिज़ाइन और निर्माण का काम करते हैं। साइट पर खुद काम करते हैं — सीलिंग और दीवार की फ़िनिश से लेकर लाइटिंग तक। हर जगह की योजना काम शुरू करने से पहले आपके साथ तय की जाती है।</p>
-      <div class="exp hi">अनुभव: <em>[मालिक द्वारा वर्ष और पूरे हुए प्रोजेक्ट की संख्या जोड़ें]</em></div>
+      <div class="exp hi"><b>15 वर्ष</b> का अनुभव: खाड़ी देशों (Gulf) और भारत में इंटीरियर काम, जिसमें साइट पर फ़िट-आउट, PVC और जिप्सम सीलिंग, और लाइटिंग डिज़ाइन शामिल हैं।</div>
       <div class="chips"><a href="{prefix_}services/home-interiors.html">घर का इंटीरियर</a><a href="{prefix_}services/office-shop-interiors.html">ऑफ़िस और दुकान</a><a href="{prefix_}services/pvc-ceiling-wall-panels.html">PVC सीलिंग</a><a href="{prefix_}services/gypsum-stretch-ceilings.html">जिप्सम और स्ट्रेच सीलिंग</a><a href="{prefix_}services/lighting-ceiling-details.html">लाइटिंग</a><a href="{prefix_}services/on-site-installation.html">साइट पर काम</a></div>
       <div class="social-cards">
         <a href="{WA}" target="_blank" rel="noopener"><span>व्हाट्सऐप</span><span>{PHONE_TEL}</span></a>
@@ -614,7 +628,7 @@ def home_page(lang='en'):
       <div class="eyebrow g">Meet the owner</div>
       <h2 class="sec">Rahman, interior designer in Mirzapur</h2>
       <p class="intro">Rahman designs and builds interiors for homes, offices, malls and shops. He works hands-on on site, from ceiling and wall finishes to lighting, and plans each space with the client before work starts.</p>
-      <div class="exp">Experience: <em>[owner to add years in practice and number of completed projects]</em></div>
+      <div class="exp"><b>15 years</b> of experience: interior work in the Gulf countries and India, including on-site fit-out, PVC and gypsum ceilings, and lighting design.</div>
       <div class="chips"><a href="{prefix_}services/home-interiors.html">Home interiors</a><a href="{prefix_}services/office-shop-interiors.html">Office &amp; shop</a><a href="{prefix_}services/pvc-ceiling-wall-panels.html">PVC ceilings &amp; panels</a><a href="{prefix_}services/gypsum-stretch-ceilings.html">Gypsum &amp; stretch ceilings</a><a href="{prefix_}services/lighting-ceiling-details.html">Lighting design</a><a href="{prefix_}services/on-site-installation.html">On-site work</a></div>
       <div class="social-cards">
         <a href="{WA}" target="_blank" rel="noopener"><span>WhatsApp</span><span>{PHONE_TEL}</span></a>
@@ -654,7 +668,7 @@ def home_page(lang='en'):
     <div><b>{'साइट पर' if hi else 'On-site'}</b>{'इंस्टॉलेशन काम' if hi else 'installation work'}</div>
   </div>
 </div>
-<figure class="owner-card">{owner_img}<figcaption><b>{owner_name}</b>{owner_role}</figcaption></figure>
+<div class="hero-slides" role="region" aria-label="{'हाल के प्रोजेक्ट' if hi else 'Recent projects'}">{hero_slides}<span class="slide-cap">{'हाल के प्रोजेक्ट · AI से बने डेमो चित्र' if hi else 'Recent projects · AI-generated demo images'}</span></div>
 </div>
 </div>
 
@@ -717,9 +731,21 @@ def sitemap(paths):
     txt = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + '</urlset>\n'
     return write('sitemap.xml', txt.replace('index.html</loc>', '</loc>').replace(BASE+'index.html', BASE))
 
+HERO_CSS = """
+.hero-slides{position:relative;width:260px;max-width:100%;margin:0 auto;aspect-ratio:4/5;border-radius:14px;overflow:hidden;border:4px solid #fff;box-shadow:var(--shadow-2);transform:perspective(1200px) rotateY(-6deg);transition:transform .9s}
+.hero-slides:hover{transform:perspective(1200px) rotateY(0)}
+.hero-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:heroFade 32s infinite}
+@keyframes heroFade{0%{opacity:0}4%{opacity:1}12.5%{opacity:1}16.5%{opacity:0}100%{opacity:0}}
+.slide-cap{position:absolute;left:10px;right:10px;bottom:10px;padding:6px 10px;border-radius:8px;background:rgba(255,253,249,.92);font-size:12px;color:var(--green);text-align:center;z-index:2}
+@media (min-width:900px){.hero-slides{width:300px}}
+@media (prefers-reduced-motion:reduce){.hero-slides img{animation:none}.hero-slides img:first-child{opacity:1}}
+"""
+
+
 def main():
     global CSS_TEXT
-    CSS_TEXT = read_css() + EXTRA_CSS
+
+    CSS_TEXT = read_css() + EXTRA_CSS + HERO_CSS
     write('style.css', CSS_TEXT)
     out = []
     out.append(home_page('en'))
