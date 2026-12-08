@@ -16,7 +16,6 @@ IG = 'https://www.instagram.com/_rahmaninterior'
 YT = 'https://www.youtube.com/@rahmaninterior'
 YT_SHORT = 'https://youtube.com/shorts/Nvqltlf9Um4'
 SAME_AS = [IG, YT, FB]
-DEMO_NOTE = 'Website demo / redesign concept. This is not the official website. Images marked AI-GENERATED are illustrations, not photos of Rahman Interior\'s projects.'
 
 CSS_TEXT = ''
 
@@ -68,7 +67,6 @@ EXTRA_CSS = """
 .cards3,.cards2{display:grid;gap:20px}
 """
 
-OG_IMAGE = 'img/home-interior-living-room-mirzapur.jpg'
 
 EXTRA_CSS += """
 :root{--shadow-1:0 1px 2px rgba(20,30,26,.06),0 10px 26px -10px rgba(20,30,26,.22);--shadow-2:0 2px 6px rgba(20,30,26,.08),0 30px 60px -20px rgba(20,30,26,.42);--gold-grad:linear-gradient(135deg,#f3dba8,#b5813f 60%,#8a5a22)}
@@ -161,13 +159,12 @@ def head(lang, title, desc, path, depth, og_img, jsonld, alt_links=(), keywords=
 {alts}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Rahman Interior">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}{OG_IMAGE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="Rahman Interior: interior design in Mirzapur"><meta property="og:locale" content="{'hi_IN' if lang=='hi' else 'en_IN'}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(desc)}"><meta name="twitter:image" content="{BASE}{OG_IMAGE}">
+<meta property="og:url" content="{canon}"><meta property="og:locale" content="{'hi_IN' if lang=='hi' else 'en_IN'}">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(desc)}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' fill='%231b2b25'/%3E%3C/svg%3E">
 {ld}
 <link rel="stylesheet" href="{prefix(depth)}style.css"></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="demo">{html.escape(DEMO_NOTE)}</div>
 '''
 
 def header(lang, depth, switch_href, switch_label, nav):
@@ -257,7 +254,7 @@ def contact_block(lang):
 
 BUSINESS_ID = BASE + '#business'
 BUSINESS = {"@type": "InteriorDesigner", "@id": BUSINESS_ID, "name": "Rahman Interior", "url": BASE,
-    "image": BASE + OG_IMAGE, "telephone": PHONE_TEL, "email": EMAIL, "priceRange": "$$",
+    "telephone": PHONE_TEL, "email": EMAIL, "priceRange": "$$",
     "address": {"@type": "PostalAddress", "streetAddress": "Lallan Babu Ki Gali, Ganesh Ganj", "addressLocality": "Mirzapur",
                 "addressRegion": "Uttar Pradesh", "postalCode": "231001", "addressCountry": "IN"},
     "areaServed": [{"@type": "City", "name": "Mirzapur"}, {"@type": "AdministrativeArea", "name": "Mirzapur district"}],
@@ -281,16 +278,6 @@ HI_NAV = [("सेवाएँ", "index.html#services"), ("काम", "index.ht
           ("गाइड", "guides/pvc-vs-gypsum-ceiling.html"), ("सवाल-जवाब", "faq.html"), ("संपर्क", "index.html#contact")]
 
 # ---------------- Services (English) ----------------
-HERO_SLIDES = [
-    ('home-interior-living-room-mirzapur.jpg', 'AI-generated demo living room with warm ceiling lights and a neutral sofa'),
-    ('office-reception-interior-mirzapur.jpg', 'AI-generated demo office reception with a marble front desk and warm lighting'),
-    ('pvc-ceiling-wood-tone-mirzapur.jpg', 'AI-generated demo PVC wood-tone ceiling with spotlights'),
-    ('stretch-ceiling-light-mirzapur.jpg', 'AI-generated demo stretch ceiling with a recessed light panel'),
-    ('bedroom-led-lighting-mirzapur.jpg', 'AI-generated demo bedroom with purple and gold LED ceiling lighting'),
-    ('shop-interior-marble-mirzapur.jpg', 'AI-generated demo shop interior with a marble reception desk'),
-    ('wall-panel-installation-mirzapur.jpg', 'AI-generated demo wall panel installation'),
-    ('wood-slat-feature-wall-mirzapur.jpg', 'AI-generated demo feature wall with warm strip lighting'),
-]
 
 SERVICES = [
  dict(slug='home-interiors', name='Home Interior Design', h1='Home interior design in Mirzapur',
@@ -364,7 +351,6 @@ def service_page(s):
 </section>
 <section>
   <div class="two">
-    <div>{img('../' + s['img'], s['alt'], cls='ph-img', lazy=False).replace('<img ', '<img style="height:360px;border-radius:6px" ')}</div>
     <div>
       <h2 class="sec">What's included</h2>
       <ul class="ticks">{''.join(f'<li>{html.escape(x)}</li>' for x in s['includes'])}</ul>
@@ -596,10 +582,6 @@ def home_page(lang='en'):
     prefix_ = '../' if depth else ''
     owner_img = f'<img src="{prefix_}hero.jpg" alt="Rahman, owner of Rahman Interior, interior designer in Mirzapur" width="400" height="500" fetchpriority="high">'
     owner_name = 'रहमान' if hi else 'Rahman'
-    strip_items = ''.join(f'<img src="{prefix_}img/{f}" alt="{html.escape(al)}" width="200" height="140" loading="lazy">' for f, al in HERO_SLIDES)
-    strip_dup = ''.join(f'<img src="{prefix_}img/{f}" alt="" width="200" height="140" loading="lazy" aria-hidden="true">' for f, al in HERO_SLIDES)
-    strip = (f'<div class="strip" aria-label="{"हाल के प्रोजेक्ट" if hi else "Recent projects"}"><div class="strip-track">'
-             f'<div class="strip-set">{strip_items}</div><div class="strip-set" aria-hidden="true">{strip_dup}</div></div></div>')
     owner_role = 'मालिक, रहमान इंटीरियर' if hi else 'Owner, Rahman Interior'
     if hi:
         about = f'''<section id="about" class="about-wrap">
@@ -650,12 +632,11 @@ def home_page(lang='en'):
     svc_cards = ''.join(f'<a class="svc reveal" href="{prefix_}services/{slug}.html" style="display:block;text-decoration:none;color:inherit"><div class="n">0{i+1}</div><h3>{html.escape(n)}</h3><p>{html.escape(next((s["short"] for s in SERVICES if s["slug"]==slug), ""))}</p></a>' for i, (n, slug) in enumerate(svc_names))
     if hi:
         svc_cards = ''.join(f'<a class="svc reveal" href="{prefix_}services/{slug}.html" style="display:block;text-decoration:none;color:inherit"><div class="n">0{i+1}</div><h3 class="hi">{html.escape(n)}</h3></a>' for i, (n, slug) in enumerate(svc_names))
-    tiles = ''.join(f'<a class="tile{" wide" if w else ""}" href="{prefix_}services/{ {"ceiling":"gypsum-stretch-ceilings","home":"home-interiors","site":"on-site-installation"}[f] }.html" style="display:block;text-decoration:none"><div class="ph">{img(prefix_ + src, alt)}</div><div class="cap"><span class="tag">{html.escape(tag)}</span><span class="t">{html.escape(t)}</span></div></a>' for f, t, tag, src, alt, w in TILES)
+    tiles = ''.join(f'<a class="tile{" wide" if w else ""}" href="{prefix_}services/{ {"ceiling":"gypsum-stretch-ceilings","home":"home-interiors","site":"on-site-installation"}[f] }.html" style="display:block;text-decoration:none"><div class="cap"><span class="tag">{html.escape(tag)}</span><span class="t">{html.escape(t)}</span></div></a>' for f, t, tag, src, alt, w in TILES)
     area_links = ''.join(f'<a href="{prefix_}areas/{a["slug"]}.html">{html.escape(a["name"])}</a>' for a in AREAS)
     guide_links = ''.join(f'<a href="{prefix_}guides/{g["slug"]}.html">{html.escape(g["title"])}</a>' for g in GUIDES)
     step_cards = ''.join(f'<div class="step reveal"><b>{html.escape(a)}</b><span>{html.escape(b)}</span></div>' for a, b in steps)
     fq, fs = faq_html(FAQ[:4])
-    banner = img(prefix_ + 'img/office-reception-interior-mirzapur.jpg', 'AI-generated demo office reception with marble desk', cls='ph-img', lazy=True)
     body = f'''{hdr}
 <div class="hero">
 <div class="hero-grid"><div>
@@ -670,12 +651,11 @@ def home_page(lang='en'):
   </div>
 </div>
 
+<figure class="owner-card">{owner_img}<figcaption><b>{owner_name}</b>{owner_role}</figcaption></figure>
 </div>
 </div>
-{strip}
 
 <div class="feature">
-  <div class="ph">{img(prefix_ + 'img/wood-slat-feature-wall-mirzapur.jpg', 'AI-generated demo feature wall with warm strip lighting')}<span class="tag-demo">AI-GENERATED DEMO</span></div>
   <div class="eyebrow">{'हाल का प्रोजेक्ट' if hi else 'Recent project'}</div>
   <h2 class="reveal">{'बेयर छत से 3 दिन में डिज़ाइनर सीलिंग तक।' if hi else 'From bare roof to designer ceiling in 3 days.'}</h2>
   <p class="reveal">{'PVC सीलिंग और वॉल पैनल वाला दुकान का प्रोजेक्ट। फ़ेसबुक पर पूरा बदलाव देखें।' if hi else 'A shop project featuring PVC ceiling and wall panels. Watch the site transformation on Facebook.'}</p>
@@ -691,16 +671,14 @@ def home_page(lang='en'):
   <div class="eyebrow g">{'हमारी सेवाएँ' if hi else 'Services'}</div>
   <h2 class="sec{' hi' if hi else ''}">{'घर, दफ़्तर और दुकान के लिए इंटीरियर।' if hi else 'Interiors for living and working.'}</h2>
   <p class="intro{' hi' if hi else ''}">{'मिर्ज़ापुर और आसपास के घर, दफ़्तर और दुकानों के लिए योजना से लेकर साइट पर काम तक।' if hi else 'From planning the look of a room to carrying out interior finishing on site, Rahman Interior works on residential and commercial spaces in and around Mirzapur.'}</p>
-  <div class="ph banner">{img(prefix_ + 'img/home-interior-living-room-mirzapur.jpg', 'AI-generated demo living room with warm ceiling lights')}<span class="tag-demo">AI-GENERATED DEMO</span></div>
   {svc_cards}
 </section>
 
 <section class="work" id="work">
   <div class="eyebrow g">{'चुनिंदा काम' if hi else 'Selected work'}</div>
   <h2 class="sec{' hi' if hi else ''}">{'विचार, ब्योरे, बदलाव।' if hi else 'Ideas, details, transformation.'}</h2>
-  <p class="intro">{'यहाँ दिखाई गई तस्वीरें AI से बनाए गए उदाहरण हैं।' if hi else 'Images shown here are AI-generated examples. Each one links to the matching service.'}</p>
+  <p class="intro">{'नीचे दिए गए काम पर क्लिक करके संबंधित सेवा देखें।' if hi else 'Tap any work below to see the matching service.'}</p>
   <div class="grid">{tiles}</div>
-  <p class="note">{'AI-GENERATED चिह्नित तस्वीरें केवल उदाहरण हैं।' if hi else 'Images marked AI-GENERATED are illustrations. Replace them with the owner\'s approved project photos before launch.'}</p>
 </section>
 
 <section>
@@ -733,16 +711,7 @@ def sitemap(paths):
     txt = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + '</urlset>\n'
     return write('sitemap.xml', txt.replace('index.html</loc>', '</loc>').replace(BASE+'index.html', BASE))
 
-HERO_CSS = """
-.strip{overflow:hidden;background:var(--green);padding:16px 0;position:relative}
-.strip-track{display:flex;width:max-content;animation:stripMove 80s linear infinite}
-.strip:hover .strip-track{animation-play-state:paused}
-.strip-set{display:flex;gap:14px;padding-right:14px;flex:none}
-.strip img{width:200px;height:140px;object-fit:cover;border-radius:10px;border:2px solid rgba(255,255,255,.18);flex:none;box-shadow:0 8px 20px rgba(0,0,0,.25)}
-@keyframes stripMove{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-@media (max-width:600px){.strip img{width:150px;height:110px}}
-@media (prefers-reduced-motion:reduce){.strip{overflow-x:auto}.strip-track{animation:none}.strip-set[aria-hidden="true"]{display:none}}
-"""
+HERO_CSS = ""
 
 
 def main():
