@@ -651,6 +651,7 @@ def home_page(lang='en'):
     step_cards = ''.join(f'<div class="step reveal"><b>{html.escape(a)}</b><span>{html.escape(b)}</span></div>' for a, b in steps)
     fq, fs = faq_html(FAQ[:4])
     body = f'''{hdr}
+<style>{HERO_CSS}</style>
 <div class="hero">
 <div class="hero-grid"><div>
   <div class="eyebrow">{html.escape(eyebrow)}</div>
@@ -727,6 +728,8 @@ def sitemap(paths):
     return write('sitemap.xml', txt.replace('index.html</loc>', '</loc>').replace(BASE+'index.html', BASE))
 
 HERO_CSS = """
+.hero-grid{display:grid;gap:34px;align-items:center}
+@media (min-width:900px){.hero-grid{grid-template-columns:1fr 300px;gap:60px}}
 .hero-slides{position:relative;width:260px;max-width:100%;margin:0 auto;aspect-ratio:4/5;border-radius:14px;overflow:hidden;border:4px solid #fff;box-shadow:var(--shadow-2);transform:perspective(1200px) rotateY(-6deg);transition:transform .9s}
 .hero-slides:hover{transform:perspective(1200px) rotateY(0)}
 .hero-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:heroFade 32s infinite}
