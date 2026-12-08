@@ -68,6 +68,8 @@ EXTRA_CSS = """
 .cards3,.cards2{display:grid;gap:20px}
 """
 
+OG_IMAGE = 'img/home-interior-living-room-mirzapur.jpg'
+
 def prefix(depth):
     return '../' * depth
 
@@ -90,8 +92,8 @@ def head(lang, title, desc, path, depth, og_img, jsonld, alt_links=(), keywords=
 {alts}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Rahman Interior">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}{og_img}"><meta property="og:locale" content="{'hi_IN' if lang=='hi' else 'en_IN'}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(desc)}"><meta name="twitter:image" content="{BASE}{og_img}">
+<meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}{OG_IMAGE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="Rahman Interior: interior design in Mirzapur"><meta property="og:locale" content="{'hi_IN' if lang=='hi' else 'en_IN'}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(desc)}"><meta name="twitter:image" content="{BASE}{OG_IMAGE}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' fill='%231b2b25'/%3E%3C/svg%3E">
 {ld}
 <link rel="stylesheet" href="{prefix(depth)}style.css"></head><body>
@@ -186,7 +188,7 @@ def contact_block(lang):
 
 BUSINESS_ID = BASE + '#business'
 BUSINESS = {"@type": "InteriorDesigner", "@id": BUSINESS_ID, "name": "Rahman Interior", "url": BASE,
-    "image": BASE + "hero.jpg", "telephone": PHONE_TEL, "email": EMAIL, "priceRange": "$$",
+    "image": BASE + OG_IMAGE, "telephone": PHONE_TEL, "email": EMAIL, "priceRange": "$$",
     "address": {"@type": "PostalAddress", "streetAddress": "Lallan Babu Ki Gali, Ganesh Ganj", "addressLocality": "Mirzapur",
                 "addressRegion": "Uttar Pradesh", "postalCode": "231001", "addressCountry": "IN"},
     "areaServed": [{"@type": "City", "name": "Mirzapur"}, {"@type": "AdministrativeArea", "name": "Mirzapur district"}],
