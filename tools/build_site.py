@@ -247,7 +247,6 @@ def contact_block(lang):
     if lang == 'hi':
         return f'''<section id="contact">
 <div class="contact-grid"><div>
-  <div class="eyebrow g">संपर्क करें</div>
   <h2 class="sec hi">बताइए, आप क्या बनाना चाहते हैं।</h2>
   <p class="intro hi">घर, दफ़्तर या दुकान के प्रोजेक्ट पर बात करने के लिए फ़ोन या व्हाट्सऐप करें।</p>
   <a class="wa" href="{WA}" target="_blank" rel="noopener">व्हाट्सऐप पर संदेश भेजें</a>
@@ -260,7 +259,6 @@ def contact_block(lang):
 </section>'''
     return f'''<section id="contact">
 <div class="contact-grid"><div>
-  <div class="eyebrow g">Let's talk</div>
   <h2 class="sec">Tell us what you're planning.</h2>
   <p class="intro">Call, WhatsApp or email Rahman Interior to discuss a home, office or shop project.</p>
   <a class="wa" href="{WA}" target="_blank" rel="noopener">Message on WhatsApp</a>
