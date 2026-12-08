@@ -800,7 +800,6 @@ HERO_CSS = """
 @keyframes heroFade{0%{opacity:0}4%{opacity:1}12.5%{opacity:1}16.5%{opacity:0}100%{opacity:0}}
 .slide-cap{position:absolute;left:10px;right:10px;bottom:10px;padding:6px 10px;border-radius:8px;background:rgba(255,253,249,.92);font-size:12px;color:var(--green);text-align:center;z-index:2}
 @media (min-width:900px){.hero-slides{width:300px}}
-@media (prefers-reduced-motion:reduce){.hero-slides img{animation:none}.hero-slides img:first-child{opacity:1}}
 """
 
 
