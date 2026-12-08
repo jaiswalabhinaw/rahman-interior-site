@@ -617,7 +617,7 @@ def home_page(lang='en'):
     prefix_ = '../' if depth else ''
     owner_img = f'<img src="{prefix_}hero.jpg" alt="Rahman, owner of Rahman Interior, interior designer in Mirzapur" width="400" height="500" fetchpriority="high">'
     owner_name = 'रहमान' if hi else 'Rahman'
-    hero_slides = ''.join('<img src="%simg/%s" alt="%s" width="800" height="1000" style="animation-delay:%ds"%s>' % (prefix_, f, html.escape(al), i * 4, '' if i == 0 else ' loading="lazy"') for i, (f, al) in enumerate(HERO_SLIDES))
+    hero_slides = ''.join('<img src="%simg/%s" alt="%s" width="800" height="1000"%s%s>' % (prefix_, f, html.escape(al), ' class="on"' if i == 0 else '', '' if i == 0 else ' loading="lazy"') for i, (f, al) in enumerate(HERO_SLIDES))
     owner_role = 'मालिक, रहमान इंटीरियर' if hi else 'Owner, Rahman Interior'
     if hi:
         about = f'''<section id="about" class="about-wrap">
@@ -796,8 +796,8 @@ HERO_CSS = """
 .follow-icons a[aria-label="Facebook"] svg{fill:currentColor;stroke:none}
 .hero-slides{position:relative;width:260px;max-width:100%;margin:0 auto;aspect-ratio:4/5;border-radius:14px;overflow:hidden;border:4px solid #fff;box-shadow:var(--shadow-2);transform:perspective(1200px) rotateY(-6deg);transition:transform .9s}
 .hero-slides:hover{transform:perspective(1200px) rotateY(0)}
-.hero-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:heroFade 32s infinite}
-@keyframes heroFade{0%{opacity:0}4%{opacity:1}12.5%{opacity:1}16.5%{opacity:0}100%{opacity:0}}
+.hero-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.hero-slides img.on{opacity:1}
 .slide-cap{position:absolute;left:10px;right:10px;bottom:10px;padding:6px 10px;border-radius:8px;background:rgba(255,253,249,.92);font-size:12px;color:var(--green);text-align:center;z-index:2}
 @media (min-width:900px){.hero-slides{width:300px}}
 """
@@ -835,6 +835,8 @@ def main():
     print('built', len(paths), 'pages')
 
 MAIN_JS = r"""(function(){
+  const slides=[...document.querySelectorAll('.hero-slides img')];
+  if(slides.length>1){let k=0;setInterval(()=>{slides[k].classList.remove('on');k=(k+1)%slides.length;slides[k].classList.add('on');},4000);}
   const burger=document.querySelector('.burger'),menu=document.getElementById('menu');
   if(burger&&menu){
     burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o);});

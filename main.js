@@ -1,4 +1,6 @@
 (function(){
+  const slides=[...document.querySelectorAll('.hero-slides img')];
+  if(slides.length>1){let k=0;setInterval(()=>{slides[k].classList.remove('on');k=(k+1)%slides.length;slides[k].classList.add('on');},4000);}
   const burger=document.querySelector('.burger'),menu=document.getElementById('menu');
   if(burger&&menu){
     burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o);});
