@@ -235,12 +235,14 @@ footer{background:linear-gradient(180deg,#1b2b25,#101b17);box-shadow:inset 0 1px
 
 .contact-grid{display:grid;gap:44px;align-items:start}
 @media (min-width:700px){.contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}}
-.enq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px;box-shadow:var(--shadow-2)}
+.enq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;box-shadow:var(--shadow-2)}
 .enq-title{font-family:Georgia,serif;font-weight:400;font-size:26px;color:var(--green);margin-bottom:6px}
-.enq-sub{font-size:14px;color:var(--muted);margin-bottom:18px}
-.enq label{display:block;font-size:13px;color:var(--muted);margin-bottom:14px}
+.enq-sub{font-size:14px;color:var(--muted);margin-bottom:12px}
+.enq label{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
 .enq input,.enq select,.enq textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;color:var(--ink);background:#fffdf9}
-.enq textarea{min-height:90px;resize:vertical}
+.enq textarea{min-height:58px;resize:vertical}
+.enq .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.enq .pair label{min-width:0}
 .enq .err{display:block;color:#b03a2e;font-size:12px;min-height:16px;margin-top:4px}
 .enq .btn{width:100%;margin-top:4px;cursor:pointer;border:0}
 .enq .ok{display:none;color:var(--green);font-size:14px;margin-top:12px}

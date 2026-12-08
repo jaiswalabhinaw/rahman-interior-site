@@ -226,22 +226,20 @@ def faq_html(items, depth=None):
 def contact_block(lang):
     enq_en = f'''<form class="enq" id="enq" data-wa="{WA}" novalidate>
     <h3 class="enq-title">Quick enquiry</h3>
-    <p class="enq-sub">Fill in a few details. WhatsApp opens with your message ready to send.</p>
     <label>Your name<input name="name" required autocomplete="name"><span class="err"></span></label>
     <label>Phone / WhatsApp number<input type="tel" name="phone" required autocomplete="tel"><span class="err"></span></label>
-    <label>Project type<select name="type" required><option value="">Choose one</option><option>Home interior</option><option>Office interior</option><option>Shop or showroom</option><option>PVC or gypsum ceiling</option><option>Wall panels</option><option>Lighting design</option><option>Other</option></select><span class="err"></span></label>
-    <label>Area in Mirzapur (optional)<input name="area"></label>
+    <div class="pair"><label>Project type<select name="type" required><option value="">Choose one</option><option>Home interior</option><option>Office interior</option><option>Shop or showroom</option><option>PVC or gypsum ceiling</option><option>Wall panels</option><option>Lighting design</option><option>Other</option></select><span class="err"></span></label>
+    <label>Area in Mirzapur (optional)<input name="area"></label></div>
     <label>Tell us about the room or shop (optional)<textarea name="details"></textarea></label>
     <button class="btn" type="submit">Send on WhatsApp</button>
     <p class="ok">Opening WhatsApp with your message…</p>
   </form>'''
     enq_hi = f'''<form class="enq" id="enq" data-wa="{WA}" novalidate>
     <h3 class="enq-title">त्वरित पूछताछ</h3>
-    <p class="enq-sub">कुछ विवरण भरें। आपका संदेश तैयार करके व्हाट्सऐप खुलेगा।</p>
     <label>आपका नाम<input name="name" required autocomplete="name"><span class="err"></span></label>
     <label>फ़ोन / व्हाट्सऐप नंबर<input type="tel" name="phone" required autocomplete="tel"><span class="err"></span></label>
-    <label>प्रोजेक्ट का प्रकार<select name="type" required><option value="">एक चुनें</option><option>घर का इंटीरियर</option><option>ऑफ़िस इंटीरियर</option><option>दुकान या शोरूम</option><option>PVC या जिप्सम सीलिंग</option><option>वॉल पैनल</option><option>लाइटिंग डिज़ाइन</option><option>अन्य</option></select><span class="err"></span></label>
-    <label>मिर्ज़ापुर में इलाका (वैकल्पिक)<input name="area"></label>
+    <div class="pair"><label>प्रोजेक्ट का प्रकार<select name="type" required><option value="">एक चुनें</option><option>घर का इंटीरियर</option><option>ऑफ़िस इंटीरियर</option><option>दुकान या शोरूम</option><option>PVC या जिप्सम सीलिंग</option><option>वॉल पैनल</option><option>लाइटिंग डिज़ाइन</option><option>अन्य</option></select><span class="err"></span></label>
+    <label>मिर्ज़ापुर में इलाका (वैकल्पिक)<input name="area"></label></div>
     <label>कमरे या दुकान के बारे में बताएँ (वैकल्पिक)<textarea name="details"></textarea></label>
     <button class="btn" type="submit">व्हाट्सऐप पर भेजें</button>
     <p class="ok">आपका संदेश लेकर व्हाट्सऐप खुल रहा है…</p>
@@ -258,7 +256,6 @@ def contact_block(lang):
     <div class="row"><dt>ईमेल</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
     <div class="row"><dt>पता</dt><dd>लल्लन बाबू की गली, गणेश गंज, मिर्ज़ापुर, उत्तर प्रदेश 231001</dd></div>
   </dl>
-  <div class="social"><a href="{IG}" target="_blank" rel="noopener">Instagram</a><a href="{YT}" target="_blank" rel="noopener">YouTube</a><a href="{FB}" target="_blank" rel="noopener">Facebook</a></div>
 </div>{enq_hi}</div>
 </section>'''
     return f'''<section id="contact">
@@ -274,7 +271,6 @@ def contact_block(lang):
     <div class="row"><dt>HOURS</dt><dd>Always open, as listed on Facebook</dd></div>
   </dl>
   <a class="maps" href="https://www.google.com/maps/search/?api=1&amp;query=Lallan+Babu+Ki+Gali+Ganesh+Ganj+Mirzapur" target="_blank" rel="noopener">Open location in Google Maps →</a>
-  <div class="social"><a href="{IG}" target="_blank" rel="noopener">Instagram</a><a href="{YT}" target="_blank" rel="noopener">YouTube</a><a href="{FB}" target="_blank" rel="noopener">Facebook</a></div>
 </div>{enq_en}</div>
 </section>'''
 
@@ -767,12 +763,14 @@ def sitemap(paths):
 HERO_CSS = """
 .contact-grid{display:grid;gap:44px;align-items:start}
 @media (min-width:700px){.contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}}
-.enq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px;box-shadow:var(--shadow-2)}
+.enq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;box-shadow:var(--shadow-2)}
 .enq-title{font-family:Georgia,serif;font-weight:400;font-size:26px;color:var(--green);margin-bottom:6px}
-.enq-sub{font-size:14px;color:var(--muted);margin-bottom:18px}
-.enq label{display:block;font-size:13px;color:var(--muted);margin-bottom:14px}
+.enq-sub{font-size:14px;color:var(--muted);margin-bottom:12px}
+.enq label{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
 .enq input,.enq select,.enq textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;color:var(--ink);background:#fffdf9}
-.enq textarea{min-height:90px;resize:vertical}
+.enq textarea{min-height:58px;resize:vertical}
+.enq .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.enq .pair label{min-width:0}
 .enq .err{display:block;color:#b03a2e;font-size:12px;min-height:16px;margin-top:4px}
 .enq .btn{width:100%;margin-top:4px;cursor:pointer;border:0}
 .enq .ok{display:none;color:var(--green);font-size:14px;margin-top:12px}
