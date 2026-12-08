@@ -235,6 +235,14 @@ footer{background:linear-gradient(180deg,#1b2b25,#101b17);box-shadow:inset 0 1px
 
 .hero-grid{display:grid;gap:34px;align-items:center}
 @media (min-width:900px){.hero-grid{grid-template-columns:1fr 300px;gap:60px}}
+.hero-side{width:100%;max-width:300px;margin:0 auto}
+.follow{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:18px;text-align:center}
+.follow span{font-size:14px;color:var(--green);font-family:Georgia,serif;font-style:italic;letter-spacing:.2px}
+.follow-icons{display:flex;gap:12px}
+.follow-icons a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#f0c58c;box-shadow:0 8px 18px rgba(27,43,37,.25);transition:transform .3s,background .3s}
+.follow-icons a:hover{transform:translateY(-3px);background:#243a32}
+.follow-icons svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.follow-icons a[aria-label="Facebook"] svg{fill:currentColor;stroke:none}
 .hero-slides{position:relative;width:260px;max-width:100%;margin:0 auto;aspect-ratio:4/5;border-radius:14px;overflow:hidden;border:4px solid #fff;box-shadow:var(--shadow-2);transform:perspective(1200px) rotateY(-6deg);transition:transform .9s}
 .hero-slides:hover{transform:perspective(1200px) rotateY(0)}
 .hero-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:heroFade 32s infinite}

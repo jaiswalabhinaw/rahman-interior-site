@@ -665,7 +665,17 @@ def home_page(lang='en'):
   </div>
 </div>
 
+<div class="hero-side">
+<div class="follow">
+  <span>{'हमारा असली काम देखने के लिए हमें फ़ॉलो करें' if hi else 'Follow us to see our real work'}</span>
+  <div class="follow-icons">
+    <a href="{IG}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+    <a href="{FB}" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+    <a href="{YT}" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.5 6.4a2.8 2.8 0 0 0-2-2C18.9 4 12 4 12 4s-6.9 0-8.5.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 11.8a29 29 0 0 0 .5 5.4 2.8 2.8 0 0 0 2 2c1.6.4 8.5.4 8.5.4s6.9 0 8.5-.4a2.8 2.8 0 0 0 2-2 29 29 0 0 0 .5-5.4 29 29 0 0 0-.5-5.4z"/><polygon points="9.8 15 15.6 11.8 9.8 8.6 9.8 15"/></svg></a>
+  </div>
+</div>
 <div class="hero-slides" role="region" aria-label="{'हाल के प्रोजेक्ट' if hi else 'Recent projects'}">{hero_slides}</div>
+</div>
 </div>
 </div>
 
@@ -731,6 +741,14 @@ def sitemap(paths):
 HERO_CSS = """
 .hero-grid{display:grid;gap:34px;align-items:center}
 @media (min-width:900px){.hero-grid{grid-template-columns:1fr 300px;gap:60px}}
+.hero-side{width:100%;max-width:300px;margin:0 auto}
+.follow{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:18px;text-align:center}
+.follow span{font-size:14px;color:var(--green);font-family:Georgia,serif;font-style:italic;letter-spacing:.2px}
+.follow-icons{display:flex;gap:12px}
+.follow-icons a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#f0c58c;box-shadow:0 8px 18px rgba(27,43,37,.25);transition:transform .3s,background .3s}
+.follow-icons a:hover{transform:translateY(-3px);background:#243a32}
+.follow-icons svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.follow-icons a[aria-label="Facebook"] svg{fill:currentColor;stroke:none}
 .hero-slides{position:relative;width:260px;max-width:100%;margin:0 auto;aspect-ratio:4/5;border-radius:14px;overflow:hidden;border:4px solid #fff;box-shadow:var(--shadow-2);transform:perspective(1200px) rotateY(-6deg);transition:transform .9s}
 .hero-slides:hover{transform:perspective(1200px) rotateY(0)}
 .hero-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:heroFade 32s infinite}
