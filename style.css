@@ -121,7 +121,7 @@ footer{background:var(--green);color:#b9c5be;padding:30px var(--pad);font-size:1
   .grid{grid-template-columns:repeat(3,1fr);gap:14px}
   .tile{height:260px}
   .tile.wide{grid-column:span 2;height:260px}
-  #contact{max-width:1120px}
+  #contact{max-width:none}
   footer{padding:36px var(--pad)}
 }
 @media (min-width:1200px){.grid .tile{height:280px}}
