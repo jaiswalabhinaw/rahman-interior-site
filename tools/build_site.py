@@ -761,9 +761,10 @@ def sitemap(paths):
     return write('sitemap.xml', txt.replace('index.html</loc>', '</loc>').replace(BASE+'index.html', BASE))
 
 HERO_CSS = """
-.contact-grid{display:grid;gap:44px;align-items:start}
+.contact-grid{display:grid;gap:44px;align-items:stretch}
+.contact-grid .maps{display:block;margin-bottom:0}
 @media (min-width:700px){.contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}}
-.enq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;box-shadow:var(--shadow-2)}
+.enq{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;box-shadow:var(--shadow-2)}
 .enq-title{font-family:Georgia,serif;font-weight:400;font-size:26px;color:var(--green);margin-bottom:6px}
 .enq-sub{font-size:14px;color:var(--muted);margin-bottom:12px}
 .enq label{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}

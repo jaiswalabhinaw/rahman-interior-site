@@ -233,9 +233,10 @@ footer{background:linear-gradient(180deg,#1b2b25,#101b17);box-shadow:inset 0 1px
   .about-photo img{height:400px;aspect-ratio:auto}
 }
 
-.contact-grid{display:grid;gap:44px;align-items:start}
+.contact-grid{display:grid;gap:44px;align-items:stretch}
+.contact-grid .maps{display:block;margin-bottom:0}
 @media (min-width:700px){.contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}}
-.enq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;box-shadow:var(--shadow-2)}
+.enq{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;box-shadow:var(--shadow-2)}
 .enq-title{font-family:Georgia,serif;font-weight:400;font-size:26px;color:var(--green);margin-bottom:6px}
 .enq-sub{font-size:14px;color:var(--muted);margin-bottom:12px}
 .enq label{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
