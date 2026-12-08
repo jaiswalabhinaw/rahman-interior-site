@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jaiswalabhinaw.github.io/rahman-interior-site/sitemap.xml
