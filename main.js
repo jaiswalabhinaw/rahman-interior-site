@@ -8,6 +8,12 @@
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   const tt=document.getElementById('totop');
   if(tt){addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>600),{passive:true});tt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));}
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(pointer: fine)').matches){
+    document.querySelectorAll('.tile,.card').forEach(el=>{
+      el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateX(${(-y*8).toFixed(2)}deg) rotateY(${(x*8).toFixed(2)}deg) translateZ(6px)`;});
+      el.addEventListener('pointerleave',()=>{el.style.transform='';});
+    });
+  }
   const form=document.getElementById('enq');
   if(form){form.addEventListener('submit',e=>{
     e.preventDefault();let ok=true;
