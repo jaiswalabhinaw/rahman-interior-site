@@ -23,6 +23,6 @@
       else if(f.type==='tel'&&!/^\+?[0-9 ()-]{7,}$/.test(v))msg='Enter a valid phone number.';
       if(err)err.textContent=msg;if(msg)ok=false;
     });
-    if(ok){form.querySelector('.ok').classList.add('show');form.reset();}
+    if(ok){const g=k=>form.elements[k]?form.elements[k].value.trim():'';const msg='Hello Rahman Interior, I am '+g('name')+' ('+g('phone')+').\nProject: '+g('type')+(g('area')?'\nArea: '+g('area'):'')+(g('details')?'\nDetails: '+g('details'):'');form.querySelector('.ok').classList.add('show');window.open(form.dataset.wa+'?text='+encodeURIComponent(msg),'_blank','noopener');}
   });}
 })();

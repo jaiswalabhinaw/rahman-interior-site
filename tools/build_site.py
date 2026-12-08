@@ -224,8 +224,31 @@ def faq_html(items, depth=None):
     return f'<div class="faq">{out}</div>', schema
 
 def contact_block(lang):
+    enq_en = f'''<form class="enq" id="enq" data-wa="{WA}" novalidate>
+    <h3 class="enq-title">Quick enquiry</h3>
+    <p class="enq-sub">Fill in a few details. WhatsApp opens with your message ready to send.</p>
+    <label>Your name<input name="name" required autocomplete="name"><span class="err"></span></label>
+    <label>Phone / WhatsApp number<input type="tel" name="phone" required autocomplete="tel"><span class="err"></span></label>
+    <label>Project type<select name="type" required><option value="">Choose one</option><option>Home interior</option><option>Office interior</option><option>Shop or showroom</option><option>PVC or gypsum ceiling</option><option>Wall panels</option><option>Lighting design</option><option>Other</option></select><span class="err"></span></label>
+    <label>Area in Mirzapur (optional)<input name="area"></label>
+    <label>Tell us about the room or shop (optional)<textarea name="details"></textarea></label>
+    <button class="btn" type="submit">Send on WhatsApp</button>
+    <p class="ok">Opening WhatsApp with your message…</p>
+  </form>'''
+    enq_hi = f'''<form class="enq" id="enq" data-wa="{WA}" novalidate>
+    <h3 class="enq-title">त्वरित पूछताछ</h3>
+    <p class="enq-sub">कुछ विवरण भरें। आपका संदेश तैयार करके व्हाट्सऐप खुलेगा।</p>
+    <label>आपका नाम<input name="name" required autocomplete="name"><span class="err"></span></label>
+    <label>फ़ोन / व्हाट्सऐप नंबर<input type="tel" name="phone" required autocomplete="tel"><span class="err"></span></label>
+    <label>प्रोजेक्ट का प्रकार<select name="type" required><option value="">एक चुनें</option><option>घर का इंटीरियर</option><option>ऑफ़िस इंटीरियर</option><option>दुकान या शोरूम</option><option>PVC या जिप्सम सीलिंग</option><option>वॉल पैनल</option><option>लाइटिंग डिज़ाइन</option><option>अन्य</option></select><span class="err"></span></label>
+    <label>मिर्ज़ापुर में इलाका (वैकल्पिक)<input name="area"></label>
+    <label>कमरे या दुकान के बारे में बताएँ (वैकल्पिक)<textarea name="details"></textarea></label>
+    <button class="btn" type="submit">व्हाट्सऐप पर भेजें</button>
+    <p class="ok">आपका संदेश लेकर व्हाट्सऐप खुल रहा है…</p>
+  </form>'''
     if lang == 'hi':
         return f'''<section id="contact">
+<div class="contact-grid"><div>
   <div class="eyebrow g">संपर्क करें</div>
   <h2 class="sec hi">बताइए, आप क्या बनाना चाहते हैं।</h2>
   <p class="intro hi">घर, दफ़्तर या दुकान के प्रोजेक्ट पर बात करने के लिए फ़ोन या व्हाट्सऐप करें।</p>
@@ -236,8 +259,10 @@ def contact_block(lang):
     <div class="row"><dt>पता</dt><dd>लल्लन बाबू की गली, गणेश गंज, मिर्ज़ापुर, उत्तर प्रदेश 231001</dd></div>
   </dl>
   <div class="social"><a href="{IG}" target="_blank" rel="noopener">Instagram</a><a href="{YT}" target="_blank" rel="noopener">YouTube</a><a href="{FB}" target="_blank" rel="noopener">Facebook</a></div>
+</div>{enq_hi}</div>
 </section>'''
     return f'''<section id="contact">
+<div class="contact-grid"><div>
   <div class="eyebrow g">Let's talk</div>
   <h2 class="sec">Tell us what you're planning.</h2>
   <p class="intro">Call, WhatsApp or email Rahman Interior to discuss a home, office or shop project.</p>
@@ -250,6 +275,7 @@ def contact_block(lang):
   </dl>
   <a class="maps" href="https://www.google.com/maps/search/?api=1&amp;query=Lallan+Babu+Ki+Gali+Ganesh+Ganj+Mirzapur" target="_blank" rel="noopener">Open location in Google Maps →</a>
   <div class="social"><a href="{IG}" target="_blank" rel="noopener">Instagram</a><a href="{YT}" target="_blank" rel="noopener">YouTube</a><a href="{FB}" target="_blank" rel="noopener">Facebook</a></div>
+</div>{enq_en}</div>
 </section>'''
 
 BUSINESS_ID = BASE + '#business'
@@ -739,6 +765,18 @@ def sitemap(paths):
     return write('sitemap.xml', txt.replace('index.html</loc>', '</loc>').replace(BASE+'index.html', BASE))
 
 HERO_CSS = """
+.contact-grid{display:grid;gap:44px;align-items:start}
+@media (min-width:900px){.contact-grid{grid-template-columns:1fr 1fr;gap:70px}}
+.enq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px;box-shadow:var(--shadow-2)}
+.enq-title{font-family:Georgia,serif;font-weight:400;font-size:26px;color:var(--green);margin-bottom:6px}
+.enq-sub{font-size:14px;color:var(--muted);margin-bottom:18px}
+.enq label{display:block;font-size:13px;color:var(--muted);margin-bottom:14px}
+.enq input,.enq select,.enq textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;color:var(--ink);background:#fffdf9}
+.enq textarea{min-height:90px;resize:vertical}
+.enq .err{display:block;color:#b03a2e;font-size:12px;min-height:16px;margin-top:4px}
+.enq .btn{width:100%;margin-top:4px;cursor:pointer;border:0}
+.enq .ok{display:none;color:var(--green);font-size:14px;margin-top:12px}
+.enq .ok.show{display:block}
 .hero-grid{display:grid;gap:34px;align-items:center}
 @media (min-width:900px){.hero-grid{grid-template-columns:1fr 300px;gap:60px}}
 .hero-side{width:100%;max-width:300px;margin:0 auto}
@@ -815,7 +853,7 @@ MAIN_JS = r"""(function(){
       else if(f.type==='tel'&&!/^\+?[0-9 ()-]{7,}$/.test(v))msg='Enter a valid phone number.';
       if(err)err.textContent=msg;if(msg)ok=false;
     });
-    if(ok){form.querySelector('.ok').classList.add('show');form.reset();}
+    if(ok){const g=k=>form.elements[k]?form.elements[k].value.trim():'';const msg='Hello Rahman Interior, I am '+g('name')+' ('+g('phone')+').\nProject: '+g('type')+(g('area')?'\nArea: '+g('area'):'')+(g('details')?'\nDetails: '+g('details'):'');form.querySelector('.ok').classList.add('show');window.open(form.dataset.wa+'?text='+encodeURIComponent(msg),'_blank','noopener');}
   });}
 })();
 """

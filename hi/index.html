@@ -31,6 +31,18 @@
 <main id="main">
 
 <style>
+.contact-grid{display:grid;gap:44px;align-items:start}
+@media (min-width:900px){.contact-grid{grid-template-columns:1fr 1fr;gap:70px}}
+.enq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px;box-shadow:var(--shadow-2)}
+.enq-title{font-family:Georgia,serif;font-weight:400;font-size:26px;color:var(--green);margin-bottom:6px}
+.enq-sub{font-size:14px;color:var(--muted);margin-bottom:18px}
+.enq label{display:block;font-size:13px;color:var(--muted);margin-bottom:14px}
+.enq input,.enq select,.enq textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;color:var(--ink);background:#fffdf9}
+.enq textarea{min-height:90px;resize:vertical}
+.enq .err{display:block;color:#b03a2e;font-size:12px;min-height:16px;margin-top:4px}
+.enq .btn{width:100%;margin-top:4px;cursor:pointer;border:0}
+.enq .ok{display:none;color:var(--green);font-size:14px;margin-top:12px}
+.enq .ok.show{display:block}
 .hero-grid{display:grid;gap:34px;align-items:center}
 @media (min-width:900px){.hero-grid{grid-template-columns:1fr 300px;gap:60px}}
 .hero-side{width:100%;max-width:300px;margin:0 auto}
@@ -143,6 +155,7 @@
 </section>
 
 <section id="contact">
+<div class="contact-grid"><div>
   <div class="eyebrow g">संपर्क करें</div>
   <h2 class="sec hi">बताइए, आप क्या बनाना चाहते हैं।</h2>
   <p class="intro hi">घर, दफ़्तर या दुकान के प्रोजेक्ट पर बात करने के लिए फ़ोन या व्हाट्सऐप करें।</p>
@@ -153,6 +166,17 @@
     <div class="row"><dt>पता</dt><dd>लल्लन बाबू की गली, गणेश गंज, मिर्ज़ापुर, उत्तर प्रदेश 231001</dd></div>
   </dl>
   <div class="social"><a href="https://www.instagram.com/_rahmaninterior" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@rahmaninterior" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/share/1CaGKeeH82/" target="_blank" rel="noopener">Facebook</a></div>
+</div><form class="enq" id="enq" data-wa="https://wa.me/919555514520" novalidate>
+    <h3 class="enq-title">त्वरित पूछताछ</h3>
+    <p class="enq-sub">कुछ विवरण भरें। आपका संदेश तैयार करके व्हाट्सऐप खुलेगा।</p>
+    <label>आपका नाम<input name="name" required autocomplete="name"><span class="err"></span></label>
+    <label>फ़ोन / व्हाट्सऐप नंबर<input type="tel" name="phone" required autocomplete="tel"><span class="err"></span></label>
+    <label>प्रोजेक्ट का प्रकार<select name="type" required><option value="">एक चुनें</option><option>घर का इंटीरियर</option><option>ऑफ़िस इंटीरियर</option><option>दुकान या शोरूम</option><option>PVC या जिप्सम सीलिंग</option><option>वॉल पैनल</option><option>लाइटिंग डिज़ाइन</option><option>अन्य</option></select><span class="err"></span></label>
+    <label>मिर्ज़ापुर में इलाका (वैकल्पिक)<input name="area"></label>
+    <label>कमरे या दुकान के बारे में बताएँ (वैकल्पिक)<textarea name="details"></textarea></label>
+    <button class="btn" type="submit">व्हाट्सऐप पर भेजें</button>
+    <p class="ok">आपका संदेश लेकर व्हाट्सऐप खुल रहा है…</p>
+  </form></div>
 </section>
 </main>
 <footer class="hi">© रहमान इंटीरियर · मिर्ज़ापुर, उत्तर प्रदेश<br>घर, दफ़्तर और दुकानों के लिए इंटीरियर डिज़ाइन
