@@ -763,7 +763,9 @@ def sitemap(paths):
 
 HERO_CSS = """
 .web-line{text-align:center;font-size:14px;color:var(--muted);margin:0 0 14px}
-.web-line a{color:var(--green);font-weight:700}
+.web-line a{color:#fff;font-weight:700;font-size:16px;text-decoration:none;animation:webBlink 1.2s steps(2,start) infinite}
+@keyframes webBlink{to{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.web-line a{animation:none}}
 .contact-grid{display:grid;gap:44px;align-items:stretch}
 .contact-grid>div:first-child{display:flex;flex-direction:column}
 .contact-grid .maps{display:flex;align-items:center;justify-content:center;height:52px;margin:auto 0 22px;box-sizing:border-box}
