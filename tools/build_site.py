@@ -760,9 +760,12 @@ def sitemap(paths):
 
 HERO_CSS = """
 .contact-grid{display:grid;gap:44px;align-items:stretch}
-.contact-grid .maps{display:block;margin-bottom:0}
+.contact-grid>div:first-child{display:flex;flex-direction:column}
+.contact-grid .maps{display:flex;align-items:center;justify-content:center;height:52px;margin:auto 0 22px;box-sizing:border-box}
+.enq{display:flex;flex-direction:column;gap:12px}
+.enq .btn{margin-top:auto;height:52px;display:flex;align-items:center;justify-content:center}
 @media (min-width:700px){.contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}}
-.enq{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;box-shadow:var(--shadow-2)}
+.enq{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px 21px;box-shadow:var(--shadow-2)}
 .enq-title{font-family:Georgia,serif;font-weight:400;font-size:26px;color:var(--green);margin-bottom:6px}
 .enq-sub{font-size:14px;color:var(--muted);margin-bottom:12px}
 .enq label{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
@@ -771,7 +774,7 @@ HERO_CSS = """
 .enq .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .enq .pair label{min-width:0}
 .enq .err{display:block;color:#b03a2e;font-size:12px;min-height:16px;margin-top:4px}
-.enq .btn{width:100%;margin-top:4px;cursor:pointer;border:0}
+.enq .btn{width:100%;margin-top:auto;cursor:pointer;border:0}
 .enq .ok{display:none;color:var(--green);font-size:14px;margin-top:12px}
 .enq .ok.show{display:block}
 .hero-grid{display:grid;gap:34px;align-items:center}
