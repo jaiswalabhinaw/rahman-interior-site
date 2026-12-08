@@ -213,7 +213,7 @@ HI_NAV = [("सेवाएँ", "index.html#services"), ("काम", "index.ht
 SERVICES = [
  dict(slug='home-interiors', name='Home Interior Design', h1='Home interior design in Mirzapur',
       short='Interior styling and finishing for bedrooms, living areas and other home spaces.',
-      img='img/living.jpg', alt='AI-generated demo living room with warm ceiling lights and a neutral sofa',
+      img='img/home-interior-living-room-mirzapur.jpg', alt='AI-generated demo living room with warm ceiling lights and a neutral sofa',
       intro='Rahman Interior helps families in Mirzapur plan and finish their homes, from the look of a single room to the full interior. We discuss layout, finishes and lighting before any work begins, so the result matches how you actually live.',
       includes=['Bedroom and living room interior styling', 'Ceiling and wall finishes', 'Layout and furniture planning', 'Lighting plan for each room', 'On-site finishing and installation'],
       faqs=[('Do you design only bedrooms, or whole homes?', 'Both. We work on single rooms such as a bedroom or living room, and on complete homes.'),
@@ -221,23 +221,23 @@ SERVICES = [
             ('Do you handle the lighting too?', 'Yes. Lighting and ceiling details are planned together with the room design.')]),
  dict(slug='office-shop-interiors', name='Office, Shop & Mall Interiors', h1='Office, shop and mall interior design in Mirzapur',
       short='Interior design and site execution for shops, offices and commercial spaces.',
-      img='img/contact.jpg', alt='AI-generated demo office reception with a marble front desk and warm lighting',
+      img='img/office-reception-interior-mirzapur.jpg', alt='AI-generated demo office reception with a marble front desk and warm lighting',
       intro='A shop or office has to look good and work well for customers and staff. Rahman Interior designs and builds commercial interiors in and around Mirzapur, from the first layout to the finished space.',
       includes=['Shop and showroom interior design', 'Office reception and cabin design', 'Mall and retail fit-out', 'Ceiling and wall panel work', 'Site execution and finishing'],
       faqs=[('Do you design shops that are already open?', 'Yes. We can refresh or re-fit an active shop, usually with a plan for working around business hours.'),
             ('Do you do the electrical lighting work?', 'We plan the lighting design and coordinate the ceiling and lighting elements. Tell us the scope when you contact us.'),
             ('Can you work on a small shop?', 'Yes. We take on small shops as well as larger spaces.')]),
- dict(slug='pvc-ceiling-wall-panels', name='PVC Ceilings & Wall Panels', h1='PVC ceilings and wall panels in Mirzapur',
+ dict(slug='pvc-ceiling-wall-panels', name='PVC Ceilings & Wall Panels', kw=['PVC panel ceiling Mirzapur','wall panel design Mirzapur','PVC false ceiling Mirzapur'], h1='PVC ceilings and wall panels in Mirzapur',
       short='PVC ceiling installation and decorative wall-panel work.',
-      img='img/pvc.jpg', alt='AI-generated demo PVC wood-tone ceiling with spotlights',
+      img='img/pvc-ceiling-wood-tone-mirzapur.jpg', alt='AI-generated demo PVC wood-tone ceiling with spotlights',
       intro='PVC ceilings and wall panels are a practical way to update a room. Rahman Interior installs them for homes and shops, including a shop ceiling and wall-panel transformation completed in three days.',
       includes=['PVC ceiling installation', 'Decorative wall-panel work', 'Ceiling lights and spotlights fitted into the design', 'Finishing around doors, windows and corners', 'Site cleaning after installation'],
       faqs=[('How long does a PVC ceiling take?', 'It depends on the size and design. A shop ceiling and wall-panel transformation has been completed in three days, as shown on our Facebook page.'),
             ('Are PVC ceilings and wall panels suitable for shops?', 'Yes. They are used in many shops and offices because they are easy to clean and fast to install.'),
             ('Can you match a wall panel to my existing décor?', 'Yes. We discuss colours, grain and finish with you before the work starts.')]),
- dict(slug='gypsum-stretch-ceilings', name='Gypsum & Stretch Ceilings', h1='Gypsum and stretch ceilings in Mirzapur',
+ dict(slug='gypsum-stretch-ceilings', name='Gypsum & Stretch Ceilings', kw=['false ceiling Mirzapur','false ceiling design Mirzapur','stretch ceiling Mirzapur price guide','POP ceiling Mirzapur'], h1='Gypsum and stretch ceilings in Mirzapur',
       short='Ceiling design options including gypsum work and stretch ceilings.',
-      img='img/ceiling.jpg', alt='AI-generated demo stretch ceiling with a recessed light panel',
+      img='img/stretch-ceiling-light-mirzapur.jpg', alt='AI-generated demo stretch ceiling with a recessed light panel',
       intro='Gypsum and stretch ceilings give a clean, modern finish and make room for cove lighting and feature designs. Rahman Interior plans the ceiling design around your room and the lighting you want.',
       includes=['Gypsum false ceiling design', 'Stretch ceiling options', 'Cove and recessed lighting layouts', 'Feature ceilings for living rooms and bedrooms', 'Finishing and installation on site'],
       faqs=[('What is the difference between gypsum and stretch ceilings?', 'Gypsum ceilings are built on site from gypsum boards and give a smooth finish. Stretch ceilings are a stretched membrane fixed to a frame. We explain which suits your room.'),
@@ -245,7 +245,7 @@ SERVICES = [
             ('Which is better for a bedroom?', 'Both work well. We recommend based on your room size, the lighting you want and how you use the space.')]),
  dict(slug='lighting-ceiling-details', name='Lighting & Ceiling Details', h1='Lighting and ceiling design in Mirzapur',
       short='Lighting elements and ceiling finishes that complement the overall interior design.',
-      img='img/bedroom.jpg', alt='AI-generated demo bedroom with purple and gold LED ceiling lighting',
+      img='img/bedroom-led-lighting-mirzapur.jpg', alt='AI-generated demo bedroom with purple and gold LED ceiling lighting',
       intro='Good lighting changes how a room feels. Rahman Interior plans the lighting and ceiling details together, so the light supports the design and the way you use each space.',
       includes=['LED strip and cove lighting', 'Recessed and feature light layouts', 'Ceiling finishes that match the room', 'Colour temperature suggestions', 'Installation with the ceiling work'],
       faqs=[('Can you add colour-changing LED lights?', 'Yes. We can plan colour LED strips for bedrooms and feature areas. Tell us what mood you want.'),
@@ -253,7 +253,7 @@ SERVICES = [
             ('Will the lights be warm or cool?', 'We suggest the colour temperature based on the room. Warm light suits bedrooms and living rooms; cooler light often suits offices.')]),
  dict(slug='on-site-installation', name='On-Site Interior Work', h1='On-site interior work and installation in Mirzapur',
       short='Interior finishing and installation at the project location.',
-      img='img/project.jpg', alt='AI-generated demo shop interior with a marble reception desk',
+      img='img/shop-interior-marble-mirzapur.jpg', alt='AI-generated demo shop interior with a marble reception desk',
       intro='Design only works when it is built well. Rahman Interior carries out interior finishing and installation at your location, following the plan agreed with you.',
       includes=['Site survey and measurement', 'Wall panel and ceiling installation', 'Finishing and fit-out', 'Scope, schedule and site location agreed in advance', 'Clean handover of the finished space'],
       faqs=[('Do you work outside Mirzapur city?', 'We work in Mirzapur and nearby areas. Contact us with your location and we will confirm.'),
@@ -311,7 +311,7 @@ def service_page(s):
 {footer('en', 1)}'''
     jsonld = [BUSINESS, svc_schema, bc, fs]
     head_txt = head('en', title, desc, path, 1, 'img/' + s['img'].split('/')[-1] if False else s['img'], jsonld,
-                    alt_links=[('en-IN', BASE + path)], keywords=f"{s['name']} Mirzapur, {s['h1']}, interior designer Mirzapur")
+                    alt_links=[('en-IN', BASE + path)], keywords=f"{s['name']} Mirzapur, {s['h1']}, interior designer Mirzapur, " + ', '.join(s.get('kw', [])))
     return write(path, head_txt + body)
 
 # ---------------- Areas ----------------
@@ -369,6 +369,21 @@ def area_page(a):
 
 # ---------------- Guides ----------------
 GUIDES = [
+
+ dict(slug='false-ceiling-designs-small-room', title='False ceiling designs for small rooms in Mirzapur',
+      desc='Simple false ceiling ideas for small rooms and flats in Mirzapur, and how to keep a small room looking open.',
+      sections=[
+        ('Keep the design simple', ['In a small room, a plain border with a single recessed light line looks cleaner than many layers.', 'Light colours on the ceiling make the room feel taller.']),
+        ('Choose the right material', ['PVC and gypsum are the two common options for false ceilings in Mirzapur. Read our guide comparing them to choose.', 'A stretch ceiling gives a smooth, seamless look.']),
+        ('Add light, not clutter', ['Cove or LED strip lighting along the edge makes a small room feel larger.', 'Use warm light in bedrooms and brighter light in kitchens and study areas.']),
+        ('Plan before you build', ['Measure the room height first, so the ceiling does not make the room feel low.', 'Ask for a site visit to check the design against the space.'])]),
+ dict(slug='wall-panel-ideas-shop', title='Wall panel ideas for shops and showrooms in Mirzapur',
+      desc='Wall panel ideas for shops and showrooms in Mirzapur: choosing finishes, colours and layouts that suit a retail space.',
+      sections=[
+        ('Start with the brand', ['Pick a colour and grain that matches your shop name and products.', 'Keep a consistent finish across the main display wall.']),
+        ('Use panels to guide customers', ['A feature wall behind the counter draws the eye.', 'Panels in a different colour can mark the entrance or the billing area.']),
+        ('Think about cleaning and wear', ['PVC wall panels are easy to clean and suit busy shop floors.', 'Choose a finish that does not show fingerprints in high-touch areas.']),
+        ('Combine panels with lighting', ['Spotlights on the panels bring out texture and colour.', 'Plan the lighting with the wall design, not after it.'])]),
  dict(slug='pvc-vs-gypsum-ceiling', title='PVC ceiling or gypsum ceiling: which is right for your room?',
       desc='A plain-language guide to choosing between PVC and gypsum ceilings for homes and shops in Mirzapur.',
       sections=[
@@ -446,11 +461,11 @@ def faq_page():
 
 # ---------------- Home (English) ----------------
 TILES = [
- ('ceiling', 'Stretch ceiling & light', 'Ceiling detail', 'img/ceiling.jpg', 'AI-generated demo stretch ceiling with recessed light', False),
- ('home', 'Bedroom & lighting', 'Home interior', 'img/bedroom.jpg', 'AI-generated demo bedroom with LED ceiling lighting', False),
- ('site', 'Interior installation', 'Site work', 'img/installation.jpg', 'AI-generated demo wall panel installation', False),
- ('site', 'Interior project', 'Site work', 'img/project.jpg', 'AI-generated demo shop interior with marble desk', False),
- ('ceiling', 'PVC ceiling & lights', 'Ceiling work', 'img/pvc.jpg', 'AI-generated demo PVC ceiling with spotlights', True),
+ ('ceiling', 'Stretch ceiling & light', 'Ceiling detail', 'img/stretch-ceiling-light-mirzapur.jpg', 'AI-generated demo stretch ceiling with recessed light', False),
+ ('home', 'Bedroom & lighting', 'Home interior', 'img/bedroom-led-lighting-mirzapur.jpg', 'AI-generated demo bedroom with LED ceiling lighting', False),
+ ('site', 'Interior installation', 'Site work', 'img/wall-panel-installation-mirzapur.jpg', 'AI-generated demo wall panel installation', False),
+ ('site', 'Interior project', 'Site work', 'img/shop-interior-marble-mirzapur.jpg', 'AI-generated demo shop interior with marble desk', False),
+ ('ceiling', 'PVC ceiling & lights', 'Ceiling work', 'img/pvc-ceiling-wood-tone-mirzapur.jpg', 'AI-generated demo PVC ceiling with spotlights', True),
 ]
 
 def home_page(lang='en'):
@@ -511,7 +526,7 @@ def home_page(lang='en'):
     guide_links = ''.join(f'<a href="{prefix_}guides/{g["slug"]}.html">{html.escape(g["title"])}</a>' for g in GUIDES)
     step_cards = ''.join(f'<div class="step reveal"><b>{html.escape(a)}</b><span>{html.escape(b)}</span></div>' for a, b in steps)
     fq, fs = faq_html(FAQ[:4])
-    banner = img(prefix_ + 'img/contact.jpg', 'AI-generated demo office reception with marble desk', cls='ph-img', lazy=True)
+    banner = img(prefix_ + 'img/office-reception-interior-mirzapur.jpg', 'AI-generated demo office reception with marble desk', cls='ph-img', lazy=True)
     body = f'''{hdr}
 <div class="hero">
   <div class="eyebrow">{html.escape(eyebrow)}</div>
@@ -527,7 +542,7 @@ def home_page(lang='en'):
 </div>
 
 <div class="feature">
-  <div class="ph">{img(prefix_ + 'img/feature.jpg', 'AI-generated demo feature wall with warm strip lighting')}<span class="tag-demo">AI-GENERATED DEMO</span></div>
+  <div class="ph">{img(prefix_ + 'img/wood-slat-feature-wall-mirzapur.jpg', 'AI-generated demo feature wall with warm strip lighting')}<span class="tag-demo">AI-GENERATED DEMO</span></div>
   <div class="eyebrow">{'हाल का प्रोजेक्ट' if hi else 'Recent project'}</div>
   <h2 class="reveal">{'बेयर छत से 3 दिन में डिज़ाइनर सीलिंग तक।' if hi else 'From bare roof to designer ceiling in 3 days.'}</h2>
   <p class="reveal">{'PVC सीलिंग और वॉल पैनल वाला दुकान का प्रोजेक्ट। फ़ेसबुक पर पूरा बदलाव देखें।' if hi else 'A shop project featuring PVC ceiling and wall panels. Watch the site transformation on Facebook.'}</p>
@@ -542,7 +557,7 @@ def home_page(lang='en'):
   <div class="eyebrow g">{'हमारी सेवाएँ' if hi else 'Services'}</div>
   <h2 class="sec{' hi' if hi else ''}">{'घर, दफ़्तर और दुकान के लिए इंटीरियर।' if hi else 'Interiors for living and working.'}</h2>
   <p class="intro{' hi' if hi else ''}">{'मिर्ज़ापुर और आसपास के घर, दफ़्तर और दुकानों के लिए योजना से लेकर साइट पर काम तक।' if hi else 'From planning the look of a room to carrying out interior finishing on site, Rahman Interior works on residential and commercial spaces in and around Mirzapur.'}</p>
-  <div class="ph banner">{img(prefix_ + 'img/living.jpg', 'AI-generated demo living room with warm ceiling lights')}<span class="tag-demo">AI-GENERATED DEMO</span></div>
+  <div class="ph banner">{img(prefix_ + 'img/home-interior-living-room-mirzapur.jpg', 'AI-generated demo living room with warm ceiling lights')}<span class="tag-demo">AI-GENERATED DEMO</span></div>
   {svc_cards}
 </section>
 
